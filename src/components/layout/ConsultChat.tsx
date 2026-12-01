@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode }
 import { Headset, MessageCircle, Phone, Send, X } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { ZaloIcon } from "@/components/ui/BrandIcons";
+import { trackPixel } from "@/components/layout/MetaPixel";
 
 type Message = {
   role: "bot" | "user";
@@ -207,6 +208,8 @@ export default function ConsultChat() {
         body: JSON.stringify({ name, phone: normalized, need, transcript, page: window.location.href }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      // Chỉ báo Lead cho Meta Pixel khi /api/lead đã nhận thành công
+      trackPixel("Lead");
       setLeadStatus("done");
       setShowLead(false);
       setMessages((m) => [

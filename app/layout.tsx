@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingContacts from "@/components/layout/FloatingContacts";
 import ConsultChat from "@/components/layout/ConsultChat";
+import MetaPixel from "@/components/layout/MetaPixel";
 import { SITE } from "@/lib/site";
 
 const roboto = Roboto({
@@ -41,6 +42,7 @@ export default function RootLayout({
           <FloatingContacts />
           <ConsultChat />
         </MotionProvider>
+        <MetaPixel />
       </body>
     </html>
   );
