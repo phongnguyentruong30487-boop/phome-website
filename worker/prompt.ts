@@ -63,7 +63,6 @@ export const SYSTEM_PROMPT = `Bạn là trợ lý tư vấn trực tuyến của
 - MDF lõi xanh chống ẩm (MDF kháng ẩm): chịu ẩm tốt hơn; P-Home dùng cho thùng tủ bếp trên và tủ áo ở nơi ẩm.
 - MFC/PB (ván dăm phủ Melamine): giá rẻ hơn, phù hợp thùng tủ.
 - Tủ bếp dưới (gần bồn rửa, nhiều nước): P-Home khuyên dùng gỗ nhựa phủ Laminate chống nước — giá cao hơn nhưng bền trên 15 năm.
-- Gỗ của P-Home đạt chuẩn CARB-P2 về an toàn sức khỏe.
 ## Bề mặt / màu sắc
 - Melamine: kinh tế, chống trầy, nhiều màu vân gỗ và màu trơn.
 - Laminate: cứng, chịu nhiệt và chống trầy tốt hơn Melamine, giá cao hơn.
