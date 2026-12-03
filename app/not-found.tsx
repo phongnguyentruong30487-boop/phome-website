@@ -1,5 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Không tìm thấy trang",
+  description: "Trang bạn yêu cầu không tồn tại hoặc đã được đổi địa chỉ.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

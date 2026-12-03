@@ -13,7 +13,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPolicy((await params).slug);
-  return p ? { title: p.title } : {};
+  if (!p) return {};
+  const description = `${p.title} của Nội thất P-Home. Tìm hiểu thông tin và hướng dẫn liên quan khi đặt mua sản phẩm hoặc sử dụng dịch vụ.`;
+  return {
+    title: p.title,
+    description,
+    alternates: { canonical: `/chinh-sach/${p.slug}/` },
+    openGraph: { title: `${p.title} | Nội thất P-Home`, description, url: `/chinh-sach/${p.slug}/`, images: ["/images/banner/cong-ty.png"] },
+  };
 }
 
 export default async function PolicyPage({ params }: { params: Promise<{ slug: string }> }) {
