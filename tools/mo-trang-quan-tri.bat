@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-cd /d "D:\001.CLAUDE CODE\2.phome-website\nextjs-app\tools\admin"
+cd /d "D:\P-HOME\01_PROJECTS\2.phome-website\nextjs-app\tools\admin"
 echo.
 echo ================================================
 echo   Dang mo Trang Quan Tri (sua gia / san pham / blog)
