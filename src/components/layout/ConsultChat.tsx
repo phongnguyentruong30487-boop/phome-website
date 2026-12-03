@@ -26,22 +26,22 @@ const FAQS: Faq[] = [
   {
     keywords: ["giao hang", "ship", "van chuyen", "lap dat", "bao lau"],
     reply:
-      "Anh/chị xem chính sách giao hàng & lắp đặt tại https://noithatphome.net/chinh-sach/chinh-sach-giao-hang-lap-dat/ . Lịch giao và lắp cụ thể cho đơn của anh/chị sẽ do P-Home xác nhận trực tiếp ạ.",
+      "Anh/chị xem chính sách giao hàng & lắp đặt tại https://noithatphome.net/chinh-sach/chinh-sach-giao-hang-lap-dat/ . Chính sách này áp dụng cho hàng món có sẵn; lịch cụ thể P-Home sẽ xác nhận. Riêng tủ bếp, tủ áo đặt may đo không theo chính sách này; P-Home sẽ báo cụ thể khi tư vấn ạ.",
   },
   {
     keywords: ["bao hanh", "bao tri", "hu hong", "loi san pham"],
     reply:
-      "Anh/chị xem chính sách bảo hành & bảo trì tại https://noithatphome.net/chinh-sach/chinh-sach-bao-hanh-bao-tri/ . Điều kiện cụ thể cho từng hạng mục sẽ do P-Home xác nhận khi báo giá ạ.",
+      "Anh/chị xem chính sách bảo hành & bảo trì tại https://noithatphome.net/chinh-sach/chinh-sach-bao-hanh-bao-tri/ . Chính sách này áp dụng cho hàng món có sẵn. Riêng tủ bếp, tủ áo đặt may đo không theo chính sách này; P-Home sẽ báo cụ thể khi tư vấn ạ.",
   },
   {
     keywords: ["doi tra", "tra hang", "doi hang", "hoan tien"],
     reply:
-      "Anh/chị xem chính sách đổi trả tại https://noithatphome.net/chinh-sach/chinh-sach-doi-tra/ . Trường hợp cụ thể của anh/chị, P-Home sẽ kiểm tra và trả lời trực tiếp ạ.",
+      "Anh/chị xem chính sách đổi trả tại https://noithatphome.net/chinh-sach/chinh-sach-doi-tra/ . Chính sách này áp dụng cho hàng món có sẵn. Riêng tủ bếp, tủ áo đặt may đo không theo chính sách này; P-Home sẽ báo cụ thể khi tư vấn ạ.",
   },
   {
     keywords: ["thanh toan", "tra gop", "chuyen khoan", "coc", "tien mat"],
     reply:
-      "Anh/chị xem quy định thanh toán tại https://noithatphome.net/chinh-sach/quy-dinh-thanh-toan/ . Điều khoản đặt cọc, thanh toán cho đơn cụ thể sẽ do P-Home xác nhận khi báo giá ạ.",
+      "Anh/chị xem quy định thanh toán tại https://noithatphome.net/chinh-sach/quy-dinh-thanh-toan/ . Chính sách này áp dụng cho hàng món có sẵn. Với tủ bếp, tủ áo đặt may đo, thông thường P-Home nhận cọc 50% khi khách đồng ý báo giá; điều khoản chính xác P-Home xác nhận khi báo giá ạ.",
   },
   {
     keywords: ["dia chi", "showroom", "cua hang", "xuong", "o dau", "gio mo cua", "lien he"],
