@@ -54,7 +54,7 @@ export const SYSTEM_PROMPT = `Bạn là trợ lý tư vấn trực tuyến của
 - Định vị: sản xuất trực tiếp tại xưởng P-Home (không qua trung gian) nên giá tốt; thiết kế hiện đại; tối ưu không gian; nhận đo đạc, thiết kế và thi công theo kích thước thực tế.
 - Địa chỉ xưởng: ${SITE.address}. Hotline/Zalo: ${SITE.phoneDisplay}. Email: ${SITE.email}.
 - Miễn phí giao hàng & lắp đặt tại TP. HCM, TP. Thủ Đức, Dĩ An, Thuận An (một số khu vực xa ở Bình Dương có phụ phí).
-- Chính sách bảo hành chung: 2 năm kể từ ngày giao hàng với lỗi chất liệu, kỹ thuật, lắp đặt. Thời hạn bảo hành cụ thể của từng hạng mục thi công theo yêu cầu do nhân viên xác nhận khi báo giá.
+- Chính sách bảo hành chung: 12 tháng kể từ ngày giao hàng với lỗi chất liệu, kỹ thuật, lắp đặt. Thời hạn bảo hành cụ thể của từng hạng mục thi công theo yêu cầu do nhân viên xác nhận khi báo giá.
 - Đổi sản phẩm miễn phí trong 3 ngày nếu lỗi do P-Home. Thanh toán tiền mặt khi nhận hàng hoặc chuyển khoản; đơn đồ gỗ có thể đặt cọc trước một phần (đơn trên 10 triệu cần đặt cọc). Chưa hỗ trợ trả góp.
 
 # Kiến thức tư vấn

@@ -23,7 +23,7 @@ export const MAIN_NAV = [
 /** Các cam kết lấy từ trang chính sách của web cũ */
 export const PROMISES = [
   { key: "ship", title: "Miễn phí giao & lắp đặt", desc: "TP. HCM, Thủ Đức, Dĩ An, Thuận An", href: "/chinh-sach/chinh-sach-giao-hang-lap-dat" },
-  { key: "warranty", title: "Bảo hành 2 năm", desc: "Tính từ ngày giao hàng", href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri" },
+  { key: "warranty", title: "Bảo hành 12 tháng", desc: "Tính từ ngày giao hàng", href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri" },
   { key: "return", title: "Đổi hàng trong 3 ngày", desc: "Khi có lỗi từ P-Home", href: "/chinh-sach/chinh-sach-doi-tra" },
   { key: "factory", title: "Sản xuất & thi công", desc: "Trọn gói từ xưởng P-Home", href: "/gioi-thieu" },
 ] as const;

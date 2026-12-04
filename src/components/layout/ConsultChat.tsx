@@ -31,7 +31,7 @@ const FAQS: Faq[] = [
   {
     keywords: ["bao hanh", "bao tri", "hu hong", "loi san pham"],
     reply:
-      "Sản phẩm P-Home được bảo hành 2 năm kể từ ngày giao hàng thành công đối với lỗi chất liệu, kỹ thuật và lắp đặt từ phía P-Home. Chi tiết tại trang Chính sách bảo hành & bảo trì.",
+      "Sản phẩm P-Home được bảo hành 12 tháng kể từ ngày giao hàng thành công đối với lỗi chất liệu, kỹ thuật và lắp đặt từ phía P-Home. Chi tiết tại trang Chính sách bảo hành & bảo trì.",
   },
   {
     keywords: ["doi tra", "tra hang", "doi hang", "hoan tien"],
