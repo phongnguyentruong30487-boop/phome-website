@@ -13,6 +13,8 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM_PROMPT, linkProducts } from "./prompt";
+import { maskPhones } from "./mask";
+import { SITE } from "../src/lib/site";
 
 interface RateLimiter {
   limit(opts: { key: string }): Promise<{ success: boolean }>;
@@ -65,7 +67,8 @@ function cleanTurns(input: unknown): ChatTurn[] | null {
   const turns: ChatTurn[] = [];
   for (const m of input.slice(-MAX_TURNS)) {
     if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string") return null;
-    const content = m.content.trim().slice(0, MAX_CHARS);
+    // che SĐT trước khi cắt độ dài (tránh sót nửa số) và trước khi gửi cho AI
+    const content = maskPhones(m.content.trim(), [SITE.phone]).slice(0, MAX_CHARS);
     if (content) turns.push({ role: m.role, content });
   }
   // API yêu cầu tin đầu tiên là của khách

@@ -30,6 +30,14 @@ Khách để lại SĐT   ──► /api/lead ──► Google Apps Script ─�
 
 > Khi sửa code Apps Script sau này: **Triển khai → Quản lý triển khai → sửa (bút chì) → Phiên bản mới**, để URL giữ nguyên.
 
+### Email báo khi có khách mới
+
+Script gửi email tới `NOTIFY_EMAIL` mỗi khi ghi thêm một dòng. Nếu Sheet đã cài bản cũ:
+
+1. Mở Apps Script, **chép lại dòng `const SECRET = ...` đang dùng**, rồi dán toàn bộ file mới và trả dòng `SECRET` cũ về đúng chỗ.
+2. Chọn hàm `testNotify` → **Chạy** → cấp quyền gửi email → kiểm tra hộp thư.
+3. **Triển khai → Quản lý triển khai → sửa (bút chì) → Phiên bản mới** (giữ nguyên URL).
+
 ## Bước 3 — Khai báo biến trên Cloudflare
 
 Cloudflare Dashboard → **Workers & Pages** → `phome-website` → **Settings → Variables and Secrets** → **Add** (chọn loại **Secret**):
