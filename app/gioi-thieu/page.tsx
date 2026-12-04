@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: "Giới thiệu",
   description:
     "Công ty TNHH Trang trí Nội thất P-Home – thành lập năm 2019, cung cấp dịch vụ trọn gói từ sản xuất, thi công đến trang trí nội thất hoàn thiện.",
+  alternates: { canonical: "/gioi-thieu/" },
+  openGraph: { title: "Giới thiệu P-Home", description: "Tìm hiểu về Công ty TNHH Trang trí Nội thất P-Home và dịch vụ thiết kế, sản xuất, thi công nội thất.", url: "/gioi-thieu/", images: ["/images/banner/cong-ty.png"] },
 };
 
 const PROJECTS = [
@@ -23,6 +25,20 @@ export default function AboutPage() {
   return (
     <PageShell title="Giới thiệu" crumbs={[{ label: "Giới thiệu" }]}>
       <div className="rte" dangerouslySetInnerHTML={{ __html: aboutHtml }} />
+
+      <section className="mt-8 flex flex-col items-start justify-between gap-4 border border-line bg-soft p-6 md:flex-row md:items-center">
+        <div>
+          <h2 className="text-xl font-bold text-ink">Hồ sơ năng lực P-Home</h2>
+          <p className="mt-1 text-gray-600">Tìm hiểu về doanh nghiệp, lĩnh vực hoạt động và năng lực thiết kế, sản xuất, thi công nội thất.</p>
+        </div>
+        <a
+          href="/tai-lieu/p-home-ho-so-nang-luc-2026.pdf"
+          download="P-Home-Ho-so-nang-luc-2026.pdf"
+          className="shrink-0 rounded bg-brand px-5 py-3 font-bold text-white hover:opacity-90"
+        >
+          Tải hồ sơ năng lực (PDF)
+        </a>
+      </section>
 
       <section className="mt-12">
         <SectionHeading title="Công trình tiêu biểu" />

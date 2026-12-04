@@ -7,6 +7,8 @@ import { posts } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Tin tức",
   description: "Tư vấn thiết kế nội thất, kinh nghiệm làm tủ bếp, mẫu giường và bàn học cho bé từ Nội thất P-Home.",
+  alternates: { canonical: "/tin-tuc/" },
+  openGraph: { title: "Tin tức nội thất P-Home", description: "Kinh nghiệm thiết kế nội thất, làm tủ bếp và chọn vật liệu từ P-Home.", url: "/tin-tuc/", images: ["/images/banner/cong-ty.png"] },
 };
 
 export default function NewsPage() {

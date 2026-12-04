@@ -22,9 +22,31 @@ export const metadata: Metadata = {
     template: "%s | Nội thất P-Home",
   },
   description:
-    "Nội thất P-Home: thiết kế, sản xuất và thi công nội thất trọn gói – kệ sắt trang trí, tủ áo, tủ bếp, giường ngủ, tủ giày tại TP. HCM. Hotline " +
-    SITE.phone,
+    `Thiết kế, sản xuất và thi công nội thất, tủ bếp theo yêu cầu tại TP. HCM. Liên hệ P-Home để được tư vấn và báo giá: ${SITE.phoneDisplay}.`,
   icons: { icon: "/images/favicon.png" },
+  openGraph: {
+    type: "website",
+    siteName: "Nội thất P-Home",
+    title: "Nội thất P-Home | Thiết kế và thi công nội thất",
+    description: `Thiết kế, sản xuất và thi công nội thất, tủ bếp theo yêu cầu tại TP. HCM. Hotline ${SITE.phoneDisplay}.`,
+    images: ["/images/banner/cong-ty.png"],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE.company,
+  url: "https://noithatphome.net/",
+  telephone: SITE.phone,
+  email: SITE.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE.address,
+    addressCountry: "VN",
+  },
+  sameAs: [SITE.facebook],
 };
 
 export default function RootLayout({
@@ -35,6 +57,10 @@ export default function RootLayout({
   return (
     <html lang="vi" className={roboto.variable}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
         <MotionProvider>
           <Header />
           <main>{children}</main>

@@ -8,6 +8,8 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Liên hệ",
   description: `Liên hệ Nội thất P-Home – ${SITE.address}. Hotline ${SITE.phone}, email ${SITE.email}.`,
+  alternates: { canonical: "/lien-he/" },
+  openGraph: { title: "Liên hệ Nội thất P-Home", description: `Liên hệ P-Home tại ${SITE.address}. Hotline ${SITE.phoneDisplay}.`, url: "/lien-he/", images: ["/images/banner/cong-ty.png"] },
 };
 
 export default function ContactPage() {

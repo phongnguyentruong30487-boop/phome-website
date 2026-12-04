@@ -15,6 +15,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: cat.name,
     description: `${cat.name} P-Home – sản xuất tại xưởng, thiết kế theo yêu cầu, giao hàng & lắp đặt tận nơi tại TP. HCM.`,
+    alternates: { canonical: `/danh-muc/${cat.slug}/` },
+    openGraph: {
+      title: `${cat.name} | Nội thất P-Home`,
+      description: `${cat.name} tại P-Home. Xem mẫu và liên hệ để được tư vấn kích thước, vật liệu và giá.`,
+      url: `/danh-muc/${cat.slug}/`,
+      images: ["/images/banner/cong-ty.png"],
+    },
   };
 }
 

@@ -17,11 +17,30 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+function productMetaDescription(p: ReturnType<typeof getProduct>): string {
+  if (!p) return "Liên hệ Nội thất P-Home để được tư vấn sản phẩm.";
+  const source = p.description
+    .map((item) => item.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim())
+    .find((item) => item.length >= 40)
+    ?.replace(/^(?:\d+[.)]?\s*)?(?:tính năng nổi bật|chi tiết nguyên vật liệu|kích thước|đặc điểm nổi bật)\s*[:\-–]?\s*/i, "")
+    .trim();
+  const specs = p.specs.slice(0, 2).map((s) => `${s.label}: ${s.value}`).join("; ");
+  const detail = source || specs || "Liên hệ P-Home để được tư vấn thông tin chi tiết và báo giá.";
+  const raw = `Mẫu ${p.name} tại P-Home. ${detail}`.replace(/\s+/g, " ").trim();
+  return raw.length <= 160 ? raw : `${raw.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProduct((await params).slug);
   if (!p) return {};
-  const desc = (p.description[0] || p.specs.map((s) => `${s.label}: ${s.value}`).join(". ")).slice(0, 160);
-  return { title: p.name, description: desc, openGraph: { title: p.name, description: desc, images: [p.images[0]] } };
+  const desc = productMetaDescription(p);
+  const title = p.sku === "PH-PD07" || p.sku === "NT-PDM07" ? `Phòng xông hơi đá muối 2 người · ${p.sku}` : p.name;
+  return {
+    title,
+    description: desc,
+    alternates: { canonical: `/san-pham/${p.slug}/` },
+    openGraph: { title, description: desc, url: `/san-pham/${p.slug}/`, images: [p.images[0]] },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,6 +55,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
+    description: productMetaDescription(p),
     sku: p.sku || undefined,
     image: p.images,
     brand: { "@type": "Brand", name: "Nội Thất P - Home" },

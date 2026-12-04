@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, RefreshCw, ShieldCheck, Truck } from "lucide-react";
@@ -8,6 +9,18 @@ import PostCard from "@/components/post/PostCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { categories, hotSale, posts, productsIn } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Nội thất P-Home | Thiết kế và thi công nội thất",
+  description: "P-Home thiết kế, sản xuất và thi công nội thất, tủ bếp theo nhu cầu gia đình tại TP. HCM. Liên hệ để được tư vấn và báo giá.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Nội thất P-Home | Thiết kế và thi công nội thất",
+    description: "P-Home thiết kế, sản xuất và thi công nội thất, tủ bếp theo nhu cầu gia đình tại TP. HCM. Liên hệ để được tư vấn và báo giá.",
+    url: "/",
+    images: ["/images/banner/cong-ty.png"],
+  },
+};
 
 // Các danh mục hiển thị thành khối riêng ở trang chủ (theo thứ tự)
 const HOME_CATEGORIES = ["ke-lo-vi-song-ke-may-giat", "ke-sat-trang-tri", "tu-ao", "tu-bep", "giuong-ngu", "tu-giay", "ke-tivi"];
@@ -30,6 +43,11 @@ export default function HomePage() {
       <div className="container-site">
         <HeroSlider />
       </div>
+
+      <section className="container-site mt-5 text-center">
+        <h1 className="text-xl font-bold text-ink md:text-2xl">Nội thất P-Home – Thiết kế, sản xuất và thi công nội thất</h1>
+        <p className="mt-1 text-sm text-gray-600">Giải pháp nội thất theo nhu cầu gia đình tại TP. HCM.</p>
+      </section>
 
       {/* Cam kết */}
       <div className="container-site mt-6">

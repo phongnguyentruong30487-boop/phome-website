@@ -4,17 +4,20 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { mailtoLink, sendLead, type LeadResult } from "@/lib/lead";
+import LeadError from "@/components/lead/LeadError";
 
 const input = "w-full border border-gray-300 px-3 py-2.5 text-[14px] outline-none focus:border-brand";
 
 /**
- * Nút "MUA NGAY" kiểu web cũ. Chưa có giỏ hàng/backend nên mở form đặt hàng,
- * gửi đơn qua ứng dụng email của khách (điền sẵn nội dung) hoặc chuyển sang Zalo.
+ * Nút "MUA NGAY" kiểu web cũ. Chưa có giỏ hàng nên mở form đặt hàng,
+ * gửi về /api/lead; lỗi thì khách gọi, nhắn Zalo hoặc gửi email điền sẵn.
  */
 export default function OrderButton({ name, sku, price }: { name: string; sku: string; price: number }) {
   const [open, setOpen] = useState(false);
   const [qty, setQty] = useState(1);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | LeadResult>("idle");
+  const [mailto, setMailto] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -24,8 +27,9 @@ export default function OrderButton({ name, sku, price }: { name: string; sku: s
     if (!open && d.open) d.close();
   }, [open]);
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "sending" || status === "ok") return;
     const f = new FormData(e.currentTarget);
     const total = price > 0 ? formatPrice(price * qty) : "Liên hệ";
     const body = [
@@ -38,8 +42,16 @@ export default function OrderButton({ name, sku, price }: { name: string; sku: s
       `Địa chỉ giao hàng: ${f.get("address")}`,
       `Ghi chú: ${f.get("note") || "-"}`,
     ].join("\n");
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Đặt hàng: ${name}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setMailto(mailtoLink(SITE.email, `Đặt hàng: ${name}`, body));
+    setStatus("sending");
+    setStatus(
+      await sendLead({
+        name: String(f.get("name") ?? ""),
+        phone: String(f.get("phone") ?? ""),
+        need: `[Đặt hàng] ${name}${sku ? ` (${sku})` : ""} x ${qty}, tạm tính ${total}`,
+        details: `[Form Đặt mua]\n${body}`,
+      }),
+    );
   }
 
   return (
@@ -66,7 +78,7 @@ export default function OrderButton({ name, sku, price }: { name: string; sku: s
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
         <button
           type="button"
-          onClick={() => { setSent(false); setOpen(true); }}
+          onClick={() => { setStatus("idle"); setOpen(true); }}
           className="flex-1 rounded-md bg-hot px-5 py-2.5 text-center text-white shadow transition-colors hover:bg-[#c8161d] sm:flex-none"
         >
           <span className="block text-[15px] font-bold uppercase tracking-wide">
@@ -118,18 +130,25 @@ export default function OrderButton({ name, sku, price }: { name: string; sku: s
           </div>
           <div>
             <label htmlFor="o-note" className="mb-1 block text-[13px] font-medium">Ghi chú (màu sắc, kích thước…)</label>
-            <textarea id="o-note" name="note" rows={2} className={input} />
+            <textarea id="o-note" name="note" rows={2} maxLength={2000} className={input} />
           </div>
-          <button type="submit" className="w-full bg-hot py-3 font-bold uppercase text-white transition-colors hover:bg-[#c8161d]">
-            Gửi đơn đặt hàng
+          <button
+            type="submit"
+            disabled={status === "sending" || status === "ok"}
+            className="w-full bg-hot py-3 font-bold uppercase text-white transition-colors hover:bg-[#c8161d] disabled:opacity-60"
+          >
+            {status === "sending" ? "Đang gửi..." : status === "ok" ? "Đã gửi" : "Gửi đơn đặt hàng"}
           </button>
-          {sent ? (
+          {status === "ok" ? (
             <p role="status" className="text-center text-[13px] text-brand">
-              Ứng dụng email đã được mở với đơn hàng điền sẵn — bấm Gửi để hoàn tất. P-Home sẽ gọi lại xác nhận.
+              P-Home đã nhận đơn và sẽ gọi lại xác nhận. Cần gấp anh/chị gọi {SITE.phoneDisplay}.
             </p>
+          ) : status === "failed" || status === "invalid_phone" ? (
+            <LeadError kind={status} mailto={mailto} />
           ) : (
             <p className="text-center text-[13px] text-gray-500">
-              Hoặc gọi ngay <a href={`tel:${SITE.phone}`} className="font-bold text-hot">{SITE.phone}</a> để đặt hàng nhanh.
+              Bấm gửi là anh/chị đồng ý để P-Home liên hệ lại. Hoặc gọi ngay{" "}
+              <a href={`tel:${SITE.phone}`} className="font-bold text-hot">{SITE.phone}</a>.
             </p>
           )}
         </form>
