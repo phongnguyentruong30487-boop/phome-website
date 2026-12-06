@@ -90,7 +90,7 @@ async function handleChat(req: Request, env: Env) {
   const messages = cleanTurns(body.messages);
   if (!messages) return json({ error: "bad_request" }, 400);
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 45_000 });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY.trim(), maxRetries: 1, timeout: 45_000 });
   try {
     const response = await client.beta.messages.create({
       model: env.CHAT_MODEL || DEFAULT_MODEL,
@@ -129,7 +129,10 @@ function normalizePhone(raw: string) {
 }
 
 async function handleLead(req: Request, env: Env) {
-  if (!env.SHEET_WEBHOOK_URL || !env.SHEET_SECRET) return json({ error: "not_configured" }, 503);
+  // Cắt khoảng trắng / dấu xuống dòng thừa khi dán giá trị vào Cloudflare (lỗi 06/12: secret dính "\n" → Apps Script trả forbidden)
+  const webhookUrl = env.SHEET_WEBHOOK_URL?.trim();
+  const sheetSecret = env.SHEET_SECRET?.trim();
+  if (!webhookUrl || !sheetSecret) return json({ error: "not_configured" }, 503);
   if (await rateLimited(req, env, "lead")) return json({ error: "rate_limited" }, 429);
 
   let body: Record<string, unknown>;
@@ -143,7 +146,7 @@ async function handleLead(req: Request, env: Env) {
   if (!phone) return json({ error: "invalid_phone" }, 400);
 
   const lead = {
-    secret: env.SHEET_SECRET,
+    secret: sheetSecret,
     time: new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
     name: str(body.name, 100),
     phone,
@@ -153,7 +156,7 @@ async function handleLead(req: Request, env: Env) {
   };
 
   try {
-    const res = await fetch(env.SHEET_WEBHOOK_URL, {
+    const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(lead),
