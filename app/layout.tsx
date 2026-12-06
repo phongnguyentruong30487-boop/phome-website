@@ -34,18 +34,37 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const organizationJsonLd = {
+// Doanh nghiệp địa phương (LocalBusiness) để Google gắn web với hồ sơ Google Maps "P-home".
+// HomeAndConstructionBusiness là một loại LocalBusiness (đồng thời là Organization).
+// Chưa ghi giờ mở cửa: chờ P-Home xác nhận giờ làm việc.
+const businessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE.company,
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://noithatphome.net/#business",
+  name: "Nội thất P-Home",
+  legalName: SITE.company,
   url: "https://noithatphome.net/",
-  telephone: SITE.phone,
+  logo: "https://noithatphome.net/images/logo.png",
+  image: "https://noithatphome.net/images/lam-tu-bep-quan-12/xuong-p-home-thanh-xuan-quan-12.jpg",
+  telephone: "+84934787123",
   email: SITE.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: SITE.address,
+    streetAddress: "301/10 Đường Thạnh Xuân 14, Khu phố 6, Phường Thới An",
+    addressLocality: "Quận 12",
+    addressRegion: "TP. Hồ Chí Minh",
     addressCountry: "VN",
   },
+  geo: { "@type": "GeoCoordinates", latitude: 10.8770265, longitude: 106.6666309 },
+  hasMap: SITE.maps,
+  areaServed: ["Quận 12", "Gò Vấp", "Hóc Môn", "Tân Bình", "Bình Thạnh", "Thủ Đức", "Dĩ An", "Thuận An"].map((name) => ({
+    "@type": "Place",
+    name,
+  })),
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+84934787123", contactType: "customer service", areaServed: "VN", availableLanguage: "vi" },
+    { "@type": "ContactPoint", telephone: "+84383453003", contactType: "customer service", areaServed: "VN", availableLanguage: "vi" },
+  ],
   sameAs: [SITE.facebook],
 };
 
@@ -59,7 +78,7 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
         />
         <MotionProvider>
           <Header />

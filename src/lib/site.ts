@@ -37,6 +37,7 @@ export const BUY_STEPS = [
 ];
 
 export const FOOTER_GUIDE = [
+  { href: "/lam-tu-bep-quan-12", label: "Làm tủ bếp Quận 12" },
   { href: "/chinh-sach/huong-dan", label: "Hướng dẫn mua hàng" },
   { href: "/chinh-sach/quy-dinh-thanh-toan", label: "Hướng dẫn thanh toán" },
   { href: "/chinh-sach/dieu-khoan", label: "Điều khoản dịch vụ" },

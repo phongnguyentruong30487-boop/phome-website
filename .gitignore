@@ -55,3 +55,6 @@ next-env.d.ts
 devlog.txt
 raw-clone/
 clean-reference/
+
+# ảnh WebP tạo tự động lúc build (scripts/optimize-images.mjs)
+/public/_img/
