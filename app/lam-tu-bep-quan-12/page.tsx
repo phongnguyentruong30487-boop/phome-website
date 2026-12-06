@@ -60,7 +60,6 @@ const STEPS = [
 
 const REASONS = [
   "Xưởng sản xuất nằm ngay tại Thạnh Xuân, Quận 12: làm trực tiếp, không qua trung gian.",
-  "Có thể hẹn trước để ghé xưởng xem vật liệu và mẫu màu.",
   "Báo giá theo bản vẽ, ghi rõ vật liệu và phụ kiện để dễ so sánh.",
   "Bảo hành 12 tháng. Miễn phí thiết kế khi chốt hợp đồng.",
 ];
@@ -93,10 +92,6 @@ const FAQ = [
   {
     q: "Tủ bếp được bảo hành bao lâu?",
     a: "Bảo hành 12 tháng theo chính sách bảo hành của P-Home.",
-  },
-  {
-    q: "Tôi có thể đến xem xưởng không?",
-    a: `Được. Xưởng ở ${SITE.address}. Anh/chị nhắn Zalo ${SITE.phoneDisplay} để hẹn giờ trước.`,
   },
 ];
 
