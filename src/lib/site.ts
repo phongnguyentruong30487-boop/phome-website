@@ -2,7 +2,7 @@ export const SITE = {
   name: "P-Home",
   company: "CÔNG TY TNHH TRANG TRÍ NỘI THẤT P-HOME",
   slogan:
-    "Nội thất P-Home cung cấp kệ lò vi sóng - kệ máy giặt - tủ bếp - giường em bé - kệ trang trí giá cạnh tranh",
+    "Nội thất P-Home: tủ bếp - tủ áo - kệ lò vi sóng - kệ máy giặt - giường em bé, làm tại xưởng Quận 12",
   phone: "0934787123",
   phoneDisplay: "0934 787 123",
   email: "kientruc.p.home@gmail.com",

@@ -28,7 +28,7 @@ export default function SearchBox({ autoFocus, onDone, initial = "" }: { autoFoc
         value={q}
         onChange={(e) => setQ(e.target.value)}
         autoFocus={autoFocus}
-        placeholder="Tìm sản phẩm: tủ áo, kệ sắt, tủ bếp..."
+        placeholder="Tìm sản phẩm: tủ bếp, tủ áo, kệ lò vi sóng..."
         className="min-w-0 flex-1 px-3 text-[14px] outline-none"
       />
       <button type="submit" aria-label="Tìm kiếm" className="px-3 text-brand transition-colors hover:text-brand-darker">

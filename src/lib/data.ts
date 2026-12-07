@@ -3,6 +3,7 @@ import categoriesJson from "@/data/categories.json";
 import postsJson from "@/data/posts.json";
 import policiesJson from "@/data/policies.json";
 import siteJson from "@/data/site.json";
+import hiddenJson from "@/data/hidden.json";
 
 export type Spec = { label: string; value: string };
 export type Product = {
@@ -27,9 +28,15 @@ export type Post = {
 };
 export type Policy = { slug: string; title: string; body: string };
 
-export const products = productsJson as Product[];
-export const categories = categoriesJson as Category[];
-export const posts = postsJson as Post[];
+// Mục không còn bán: ẩn khỏi toàn bộ web (xem src/data/hidden.json), dữ liệu gốc giữ nguyên
+const hiddenCategories = new Set(hiddenJson.categories);
+const hiddenPosts = new Set(hiddenJson.posts);
+export const isHiddenProduct = (p: { slug: string; category: string }) =>
+  hiddenCategories.has(p.category) || hiddenJson.productSlugContains.some((s) => p.slug.includes(s));
+
+export const products = (productsJson as Product[]).filter((p) => !isHiddenProduct(p));
+export const categories = (categoriesJson as Category[]).filter((c) => !hiddenCategories.has(c.slug));
+export const posts = (postsJson as Post[]).filter((p) => !hiddenPosts.has(p.slug));
 export const policies = policiesJson as Policy[];
 export const aboutHtml = siteJson.aboutHtml;
 export const mapSrc = siteJson.mapSrc;

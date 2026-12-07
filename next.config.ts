@@ -5,6 +5,9 @@ import imageWidths from "./src/lib/image-widths.json";
 
 // Ảnh WebP nén sẵn (public/_img) được tạo ở bước "prebuild"/"predev". Nếu ai đó chạy thẳng
 // "next build" trên bản tải mới (chưa có public/_img) thì tạo luôn ở đây để web không thiếu ảnh.
+// Chuyển hướng link cũ của các mục đã ẩn (src/data/hidden.json) → public/_redirects
+execFileSync(process.execPath, ["scripts/build-redirects.mjs"], { stdio: "inherit" });
+
 if (!existsSync("./public/_img")) {
   execFileSync(process.execPath, ["scripts/optimize-images.mjs"], { stdio: "inherit" });
 }

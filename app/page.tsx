@@ -23,10 +23,9 @@ export const metadata: Metadata = {
 };
 
 // Các danh mục hiển thị thành khối riêng ở trang chủ (theo thứ tự)
-const HOME_CATEGORIES = ["ke-lo-vi-song-ke-may-giat", "ke-sat-trang-tri", "tu-ao", "tu-bep", "giuong-ngu", "tu-giay", "ke-tivi"];
+const HOME_CATEGORIES = ["ke-lo-vi-song-ke-may-giat", "tu-ao", "tu-bep", "giuong-ngu", "tu-giay", "ke-tivi"];
 
 const BANNERS: Record<string, { src: string; href: string; alt: string }> = {
-  "tu-ao": { src: "/images/banner/ke-trang-tri.jpg", href: "/danh-muc/ke-sat-trang-tri", alt: "Kệ trang trí P-Home giá xưởng" },
   "giuong-ngu": { src: "/images/banner/tu-bep.jpg", href: "/danh-muc/tu-bep", alt: "Hệ tủ bếp P-Home" },
 };
 
