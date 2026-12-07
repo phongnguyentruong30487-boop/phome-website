@@ -183,6 +183,9 @@ export default function LamTuBepQuan12Page() {
             <div className="text-[13px] uppercase tracking-wide text-gray-600">Giá tham khảo</div>
             <div className="text-[22px] font-bold text-brand">15 - 25 triệu đồng / bộ</div>
             <div className="text-[13px] text-gray-600">Tùy kích thước, vật liệu và phụ kiện. Báo giá chính xác sau khi đo thực tế.</div>
+            <div className="mt-1 text-[13px] text-gray-600">
+              Đơn giá MDF kháng ẩm phủ Melamine từ 2.200.000₫/mét dài, chưa gồm VAT, đá, kính.
+            </div>
           </div>
           <Cta className="mt-5" />
           <p className="mt-3 text-[13px] text-gray-600">

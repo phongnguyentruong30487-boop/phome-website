@@ -24,7 +24,7 @@ export const MAIN_NAV = [
 export const PROMISES = [
   { key: "ship", title: "Miễn phí giao & lắp đặt", desc: "TP. HCM, Thủ Đức, Dĩ An, Thuận An", href: "/chinh-sach/chinh-sach-giao-hang-lap-dat" },
   { key: "warranty", title: "Bảo hành 12 tháng", desc: "Tính từ ngày giao hàng", href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri" },
-  { key: "return", title: "Đổi hàng trong 3 ngày", desc: "Khi có lỗi từ P-Home", href: "/chinh-sach/chinh-sach-doi-tra" },
+  { key: "maintain", title: "Bảo trì lâu dài", desc: "Theo chính sách bảo trì", href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri" },
   { key: "factory", title: "Sản xuất & thi công", desc: "Trọn gói từ xưởng P-Home", href: "/gioi-thieu" },
 ] as const;
 
@@ -47,5 +47,4 @@ export const FOOTER_POLICY = [
   { href: "/chinh-sach/chinh-sach-ban-hang", label: "Chính sách Bán Hàng" },
   { href: "/chinh-sach/chinh-sach-giao-hang-lap-dat", label: "Chính Sách Giao Hàng & Lắp Đặt" },
   { href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri", label: "Chính Sách Bảo Hành & Bảo Trì" },
-  { href: "/chinh-sach/chinh-sach-doi-tra", label: "Chính sách đổi trả" },
 ];

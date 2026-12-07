@@ -34,8 +34,8 @@ export default function ComboPhongNgu() {
       <section className="container-site pt-6">
         <h1 className="text-[26px] font-bold leading-tight text-ink md:text-[30px]">Combo phòng ngủ làm theo kích thước</h1>
         <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-gray-700">
-          P-Home thiết kế và sản xuất trọn bộ nội thất phòng ngủ theo kích thước phòng của gia đình. Giá tùy kích thước, vật liệu và
-          số món, anh/chị nhắn Zalo hoặc gọi để được tư vấn và báo giá.
+          P-Home thiết kế và sản xuất trọn bộ nội thất phòng ngủ theo kích thước phòng của gia đình. Giá theo cấu hình, báo sau khi khảo sát:
+          anh/chị nhắn Zalo hoặc gọi để được tư vấn.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <a href={SITE.zalo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#0068ff] px-5 py-3 font-bold text-white hover:opacity-90">

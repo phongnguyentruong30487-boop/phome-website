@@ -7737,7 +7737,7 @@
   "slug": "noi-that-can-ho-3-pn-chung-cu-picity",
   "name": "Nội thất căn hộ 3 PN chung cư Picity",
   "sku": "",
-  "price": 280000000,
+  "price": 0,
   "oldPrice": 0,
   "category": "noi-that-can-ho",
   "images": [
@@ -7750,7 +7750,12 @@
    "/images/sp/noi-that-can-ho-3-pn-chung-cu-picity/7.jpg",
    "/images/sp/noi-that-can-ho-3-pn-chung-cu-picity/8.jpg"
   ],
-  "specs": [],
+  "specs": [
+   {
+    "label": "Giá",
+    "value": "Báo giá chi tiết sau khi đo vẽ."
+   }
+  ],
   "description": [
    "Mô Tả Căn Hộ Picity 3 Phòng Ngủ 1 Ngăn Bếp Chữ L\n1. Tổng Quan: Căn hộ Picity với thiết kế 3 phòng ngủ và 1 ngăn bếp chữ L mang đến không gian sống hiện đại và tiện nghi. Nội thất được trang bị bởi thương hiệu P-home, nổi tiếng với chất lượng và tính thẩm mỹ cao.",
    "2. Thiết Kế Phòng Ngủ:",
@@ -7765,7 +7770,8 @@
    "5. Phong Cách Thiết Kế:",
    "Phong cách hiện đại: Nội thất P-home mang đến sự kết hợp giữa tính năng tiện dụng và tính thẩm mỹ, với màu sắc trung tính và các chi tiết tinh tế.",
    "Chi tiết: Các sản phẩm nội thất được lựa chọn kỹ lưỡng, từ ghế sofa đến bàn ăn, tạo nên một không gian sống ấm cúng và sang trọng."
-  ]
+  ],
+  "priceLabel": "Báo giá sau đo vẽ"
  },
  {
   "slug": "ban-thien-da-muoi-hymalaya-hinh-bat-giac",
@@ -8443,13 +8449,14 @@
    },
    {
     "label": "Giá",
-    "value": "Liên hệ để được báo giá theo kích thước và vật liệu"
+    "value": "Từ 2.000.000₫/m² (MDF kháng ẩm, phụ kiện thường). Giá tham khảo, chưa gồm VAT, báo giá chính thức sau khảo sát."
    }
   ],
   "description": [
    "Tủ áo vân gỗ làm kịch tường phòng ngủ, nhiều cánh, có ngăn kéo và khoang treo đồ, sản xuất tại xưởng P-Home Quận 12.",
    "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Giá tùy kích thước, vật liệu và phụ kiện; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
-  ]
+  ],
+  "priceLabel": "Từ 2.000.000₫/m²"
  },
  {
   "slug": "combo-phong-ngu-tu-ao-ban-lam-viec-ke-cong-trinh-p-home",
@@ -8472,13 +8479,14 @@
    },
    {
     "label": "Giá",
-    "value": "Liên hệ để được báo giá theo kích thước và vật liệu"
+    "value": "Giá theo cấu hình, báo sau khi khảo sát."
    }
   ],
   "description": [
    "Bộ nội thất phòng ngủ làm đồng bộ màu trắng xám: tủ áo kịch trần, bàn làm việc dọc cửa sổ và kệ mở để đồ.",
-   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Giá tùy kích thước, vật liệu và phụ kiện; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
-  ]
+   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Giá theo cấu hình, báo sau khi khảo sát; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
+  ],
+  "priceLabel": "Báo giá sau khảo sát"
  },
  {
   "slug": "combo-phong-ngu-tu-ke-van-go-trang-cong-trinh-p-home",
@@ -8502,13 +8510,14 @@
    },
    {
     "label": "Giá",
-    "value": "Liên hệ để được báo giá theo kích thước và vật liệu"
+    "value": "Giá theo cấu hình, báo sau khi khảo sát."
    }
   ],
   "description": [
    "Bộ tủ kệ phòng ngủ vân gỗ phối trắng: tủ áo cánh trắng, kệ mở nhiều tầng kết hợp hộc tủ dưới.",
-   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Giá tùy kích thước, vật liệu và phụ kiện; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
-  ]
+   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Giá theo cấu hình, báo sau khi khảo sát; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
+  ],
+  "priceLabel": "Báo giá sau khảo sát"
  },
  {
   "slug": "noi-that-can-ho-tu-bep-tu-ke-du-an-1-p-home",
@@ -8532,13 +8541,14 @@
    },
    {
     "label": "Giá",
-    "value": "Liên hệ để được báo giá theo kích thước và vật liệu"
+    "value": "Báo giá chi tiết sau khi đo vẽ."
    }
   ],
   "description": [
    "Nội thất căn hộ làm đồng bộ: tủ bếp, tủ kệ lối vào, tủ áo kết hợp kệ và bàn trang điểm có gương đèn.",
-   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Giá tùy kích thước, vật liệu và phụ kiện; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
-  ]
+   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Báo giá chi tiết sau khi đo vẽ; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
+  ],
+  "priceLabel": "Báo giá sau đo vẽ"
  },
  {
   "slug": "noi-that-can-ho-tu-ao-giuong-du-an-2-p-home",
@@ -8563,12 +8573,13 @@
    },
    {
     "label": "Giá",
-    "value": "Liên hệ để được báo giá theo kích thước và vật liệu"
+    "value": "Báo giá chi tiết sau khi đo vẽ."
    }
   ],
   "description": [
    "Nội thất phòng ngủ căn hộ: giường có đầu giường ốp nan, bàn nhỏ cạnh cửa sổ và tủ áo kịch trần (ảnh gồm cả lúc đang lắp đặt).",
-   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Giá tùy kích thước, vật liệu và phụ kiện; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
-  ]
+   "Ảnh công trình thực tế do P-Home sản xuất và lắp đặt. Báo giá chi tiết sau khi đo vẽ; anh/chị nhắn Zalo 0934 787 123 hoặc gọi để được tư vấn và báo giá. Miễn phí thiết kế khi chốt hợp đồng."
+  ],
+  "priceLabel": "Báo giá sau đo vẽ"
  }
 ]

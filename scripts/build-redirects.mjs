@@ -18,6 +18,7 @@ for (const p of products) {
   if (cats.has(p.category) || hidden.productSlugContains.some((s) => p.slug.includes(s))) add(`/san-pham/${p.slug}/`, "/san-pham/");
 }
 for (const s of hidden.posts) add(`/tin-tuc/${s}/`, "/tin-tuc/");
+for (const s of hidden.policies ?? []) add(`/chinh-sach/${s}/`, "/chinh-sach/chinh-sach-bao-hanh-bao-tri/");
 
 writeFileSync(
   path.join(ROOT, "public", "_redirects"),

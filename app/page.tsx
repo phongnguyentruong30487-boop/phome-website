@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, RefreshCw, ShieldCheck, Truck } from "lucide-react";
+import { BadgeCheck, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { PROMISES } from "@/lib/site";
 import HeroSlider from "@/components/home/HeroSlider";
 import ProductCard, { toCard } from "@/components/product/ProductCard";
@@ -54,7 +54,7 @@ const BANNERS: Record<string, { src: string; href: string; alt: string }> = {
   "giuong-ngu": { src: "/images/banner/tu-bep.jpg", href: "/danh-muc/tu-bep", alt: "Hệ tủ bếp P-Home" },
 };
 
-const ICONS = { ship: Truck, warranty: ShieldCheck, return: RefreshCw, factory: BadgeCheck };
+const ICONS = { ship: Truck, warranty: ShieldCheck, maintain: Wrench, factory: BadgeCheck };
 
 export default function HomePage() {
   const hotList = hotSale(8);

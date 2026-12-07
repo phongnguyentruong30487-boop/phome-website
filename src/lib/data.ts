@@ -16,6 +16,8 @@ export type Product = {
   images: string[];
   specs: Spec[];
   description: string[];
+  /** Chữ hiện thay cho giá khi price = 0, ví dụ "Báo giá sau đo vẽ" (mặc định "Liên hệ") */
+  priceLabel?: string;
 };
 export type Category = { slug: string; name: string };
 export type Post = {
@@ -42,9 +44,20 @@ const visibleCategories = (categoriesJson as Category[]).filter((c) => !hiddenCa
 const afterTuAo = visibleCategories.findIndex((c) => c.slug === "tu-ao") + 1;
 export const categories = [...visibleCategories.slice(0, afterTuAo), COMBO_PHONG_NGU, ...visibleCategories.slice(afterTuAo)];
 export const posts = (postsJson as Post[]).filter((p) => !hiddenPosts.has(p.slug));
-export const policies = policiesJson as Policy[];
+export const policies = (policiesJson as Policy[]).filter((p) => !hiddenJson.policies.includes(p.slug));
 export const aboutHtml = siteJson.aboutHtml;
 export const mapSrc = siteJson.mapSrc;
+
+/** Ghi chú giá tham khảo theo danh mục (Bảng giá tham khảo P-Home áp dụng từ 04/12/2026) */
+export const PRICE_DISCLAIMER = "Giá tham khảo áp dụng từ 04/12/2026, chưa gồm VAT. Báo giá chính thức sau khi khảo sát.";
+export const CATEGORY_PRICE_NOTE: Record<string, string> = {
+  "tu-bep": "Tủ bếp MDF kháng ẩm phủ Melamine từ 2.200.000₫/mét dài (tủ trên), 2.300.000₫/mét dài (tủ dưới). Thùng MDF Melamine cánh Acrylic từ 3.500.000₫/mét dài. Đã gồm bản lề, ray; chưa gồm đá, kính.",
+  "tu-ao": "Tủ áo MDF kháng ẩm từ 2.000.000₫/m² (phụ kiện thường).",
+  "ke-tivi": "Kệ tivi Melamine từ 2.200.000₫/mét dài.",
+  "giuong-ngu": "Giường 1,6-1,8m MDF Melamine từ 4.500.000₫/cái (chưa gồm nệm). Táp đầu giường Melamine từ 1.200.000₫/cái.",
+  "noi-that-can-ho": "Nội thất căn hộ: báo giá chi tiết sau khi đo vẽ.",
+  "combo-phong-ngu": "Combo phòng ngủ: giá theo cấu hình, báo sau khi khảo sát.",
+};
 
 /** Ảnh banner riêng cho một số danh mục, còn lại dùng banner chung */
 export type Banner = { src: string; width: number; height: number };

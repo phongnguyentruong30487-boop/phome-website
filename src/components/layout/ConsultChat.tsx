@@ -36,7 +36,7 @@ const FAQS: Faq[] = [
   {
     keywords: ["doi tra", "tra hang", "doi hang", "hoan tien"],
     reply:
-      "Trong vòng 3 ngày kể từ khi nhận hàng, bạn được đổi sản phẩm miễn phí nếu sản phẩm lỗi do P-Home. Việc trả hàng tại thời điểm giao hàng (đặt nhầm/đổi ý) sẽ tính phí vận chuyển & lắp đặt. Chi tiết tại trang Chính sách đổi trả.",
+      "Sản phẩm P-Home được sản xuất theo đơn đặt hàng nên không áp dụng đổi trả. Sản phẩm được bảo hành 12 tháng và bảo trì theo chính sách. Chi tiết tại trang Chính sách bảo hành & bảo trì.",
   },
   {
     keywords: ["thanh toan", "tra gop", "chuyen khoan", "coc", "tien mat"],
