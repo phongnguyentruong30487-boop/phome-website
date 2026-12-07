@@ -10,9 +10,13 @@
     "da-muoi"
   ],
   "posts": [
-    "son-tinh-dien-la-gi-vi-sao-duoc-dung-nhieu-cho-noi-that-khung-sat"
+    "son-tinh-dien-la-gi-vi-sao-duoc-dung-nhieu-cho-noi-that-khung-sat",
+    "mau-sac-noi-that-duoc-ua-chuong-trong-nam-nay"
   ],
   "policies": [
     "chinh-sach-doi-tra"
-  ]
+  ],
+  "postRedirects": {
+    "mau-sac-noi-that-duoc-ua-chuong-trong-nam-nay": "xu-huong-mau-sac-tu-bep-duoc-ua-chuong-hien-nay"
+  }
 }

@@ -17,7 +17,11 @@ for (const c of hidden.categories) add(`/danh-muc/${c}/`, "/san-pham/");
 for (const p of products) {
   if (cats.has(p.category) || hidden.productSlugContains.some((s) => p.slug.includes(s))) add(`/san-pham/${p.slug}/`, "/san-pham/");
 }
-for (const s of hidden.posts) add(`/tin-tuc/${s}/`, "/tin-tuc/");
+for (const s of hidden.posts) {
+  // Bài trùng chủ đề: chuyển về bài được giữ lại (postRedirects), còn lại về trang Tin tức
+  const keep = hidden.postRedirects?.[s];
+  add(`/tin-tuc/${s}/`, keep ? `/tin-tuc/${keep}/` : "/tin-tuc/");
+}
 for (const s of hidden.policies ?? []) add(`/chinh-sach/${s}/`, "/chinh-sach/chinh-sach-bao-hanh-bao-tri/");
 
 writeFileSync(
