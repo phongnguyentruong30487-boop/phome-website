@@ -305,6 +305,7 @@ export default function LamTuBepQuan12Page() {
             <p className="mt-1 text-white/90">
               Hotline/Zalo {SITE.phoneDisplay} · Số phụ {PHONE2_DISPLAY}
             </p>
+            <p className="mt-1 text-white/90">Giờ làm việc: Thứ Hai - Thứ Bảy, 8:00 - 17:00</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <a href={SITE.zalo} target="_blank" rel="noopener noreferrer" className="rounded bg-white px-5 py-3 font-bold text-brand hover:bg-white/90">Nhắn Zalo</a>

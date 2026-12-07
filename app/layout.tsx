@@ -36,7 +36,6 @@ export const metadata: Metadata = {
 
 // Doanh nghiệp địa phương (LocalBusiness) để Google gắn web với hồ sơ Google Maps "P-home".
 // HomeAndConstructionBusiness là một loại LocalBusiness (đồng thời là Organization).
-// Chưa ghi giờ mở cửa: chờ P-Home xác nhận giờ làm việc.
 const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -57,6 +56,15 @@ const businessJsonLd = {
   },
   geo: { "@type": "GeoCoordinates", latitude: 10.8770265, longitude: 106.6666309 },
   hasMap: SITE.maps,
+  // Giờ làm việc đã được P-Home xác nhận: Thứ Hai đến Thứ Bảy, 8:00-17:00
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
+  ],
   areaServed: ["Quận 12", "Gò Vấp", "Hóc Môn", "Tân Bình", "Bình Thạnh", "Thủ Đức", "Dĩ An", "Thuận An"].map((name) => ({
     "@type": "Place",
     name,
