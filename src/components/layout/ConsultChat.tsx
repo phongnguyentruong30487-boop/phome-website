@@ -26,12 +26,12 @@ const FAQS: Faq[] = [
   {
     keywords: ["giao hang", "ship", "van chuyen", "lap dat", "bao lau"],
     reply:
-      "P-Home miễn phí giao hàng & lắp đặt tại TP. HCM, TP. Thủ Đức, Dĩ An, Thuận An trong vòng 3 ngày làm việc (9h-16h, thứ Hai - thứ Bảy). Một số khu vực xa hơn ở Bình Dương sẽ có phụ phí. Xem chi tiết tại trang Chính sách giao hàng & lắp đặt.",
+      "Anh/chị xem chính sách giao hàng & lắp đặt tại https://noithatphome.net/chinh-sach/chinh-sach-giao-hang-lap-dat/ . Chính sách này áp dụng cho hàng món có sẵn; lịch cụ thể P-Home sẽ xác nhận. Riêng tủ bếp, tủ áo đặt may đo không theo chính sách này; P-Home sẽ báo cụ thể khi tư vấn ạ.",
   },
   {
     keywords: ["bao hanh", "bao tri", "hu hong", "loi san pham"],
     reply:
-      "Sản phẩm P-Home được bảo hành 12 tháng kể từ ngày giao hàng thành công đối với lỗi chất liệu, kỹ thuật và lắp đặt từ phía P-Home. Chi tiết tại trang Chính sách bảo hành & bảo trì.",
+      "Anh/chị xem chính sách bảo hành & bảo trì tại https://noithatphome.net/chinh-sach/chinh-sach-bao-hanh-bao-tri/ . Chính sách này áp dụng cho hàng món có sẵn. Riêng tủ bếp, tủ áo đặt may đo không theo chính sách này; P-Home sẽ báo cụ thể khi tư vấn ạ.",
   },
   {
     keywords: ["doi tra", "tra hang", "doi hang", "hoan tien"],
@@ -41,7 +41,7 @@ const FAQS: Faq[] = [
   {
     keywords: ["thanh toan", "tra gop", "chuyen khoan", "coc", "tien mat"],
     reply:
-      "P-Home nhận thanh toán tiền mặt khi giao hàng hoặc chuyển khoản ngân hàng. Với đơn hàng đồ gỗ, có thể thanh toán trước 50% khi đặt, phần còn lại thanh toán khi nhận hàng. Hiện P-Home chưa hỗ trợ trả góp.",
+      "Anh/chị xem quy định thanh toán tại https://noithatphome.net/chinh-sach/quy-dinh-thanh-toan/ . Chính sách này áp dụng cho hàng món có sẵn. Với tủ bếp, tủ áo đặt may đo, thông thường P-Home nhận cọc 50% khi khách đồng ý báo giá; điều khoản chính xác P-Home xác nhận khi báo giá ạ.",
   },
   {
     keywords: ["dia chi", "showroom", "cua hang", "xuong", "o dau", "gio mo cua", "lien he"],
@@ -50,17 +50,17 @@ const FAQS: Faq[] = [
   {
     keywords: ["tu bep", "bep"],
     reply:
-      "P-Home sản xuất tủ bếp MDF chống ẩm, phủ Melamine / Laminate / Acrylic, đo đạc & thi công theo kích thước thực tế (bếp chữ I, L, U). Xem mẫu tại https://noithatphome.net/danh-muc/tu-bep/ — để lại số điện thoại để kiến trúc sư P-Home báo giá chính xác nhé.",
+      "P-Home nhận làm tủ bếp theo kích thước thực tế (bếp chữ I, L, U). Anh/chị xem mẫu tại https://noithatphome.net/danh-muc/tu-bep/ . Nếu muốn được báo giá, anh/chị có thể để lại số điện thoại để P-Home liên hệ ạ.",
   },
   {
     keywords: ["tu ao", "tu quan ao", "tu do"],
     reply:
-      "P-Home có tủ áo MDF cánh mở và cánh lùa, nhiều kích thước (0.6m – 1.8m) và nhận đóng theo kích thước phòng. Xem mẫu tại https://noithatphome.net/danh-muc/tu-ao/ — để lại số điện thoại để được tư vấn chi tiết nhé.",
+      "P-Home có tủ áo cánh mở và cánh lùa, và nhận đóng theo kích thước phòng. Anh/chị xem mẫu tại https://noithatphome.net/danh-muc/tu-ao/ . Nếu muốn được tư vấn kỹ hơn, anh/chị có thể để lại số điện thoại để P-Home liên hệ ạ.",
   },
   {
     keywords: ["gia", "bao gia", "chiet khau", "giam gia"],
     reply:
-      "Giá niêm yết có trên từng sản phẩm. Với tủ bếp, tủ áo đóng theo kích thước, giá phụ thuộc kích thước, vật liệu và phụ kiện — anh/chị để lại số điện thoại để P-Home báo giá chính xác nhé.",
+      "Giá niêm yết có trên từng mẫu có sẵn và chưa phải báo giá. Với tủ đóng theo kích thước, giá phụ thuộc kích thước, vật liệu và phụ kiện, P-Home sẽ báo giá sau khi nắm nhu cầu. Ưu đãi (nếu có) do P-Home trả lời trực tiếp ạ.",
   },
 ];
 
@@ -74,10 +74,10 @@ const QUICK = [
 
 const GREETING: Message = {
   role: "bot",
-  text: "Chào anh/chị 👋 Em là trợ lý tư vấn của **Nội thất P-Home** — xưởng sản xuất trực tiếp tủ bếp, tủ áo MDF giá tốt. Anh/chị đang quan tâm sản phẩm nào ạ?",
+  text: "Chào anh/chị 👋 Em là **trợ lý tự động** của **Nội thất P-Home**. Em có thể ghi nhận nhu cầu và giải đáp thông tin có trên web; giá, lịch, ưu đãi, bảo hành sẽ do P-Home xác nhận trực tiếp. Anh/chị đang quan tâm hạng mục nào ạ?",
 };
 
-const FALLBACK_TEXT = `Em chưa chắc trả lời đúng ý anh/chị về việc này. Anh/chị gọi hotline ${SITE.phoneDisplay}, nhắn Zalo hoặc để lại số điện thoại để nhân viên P-Home tư vấn trực tiếp nhé!`;
+const FALLBACK_TEXT = `Em chưa chắc trả lời đúng ý anh/chị về việc này. Anh/chị gọi hotline ${SITE.phoneDisplay}, nhắn Zalo hoặc để lại số điện thoại để P-Home tư vấn trực tiếp nhé!`;
 
 function stripAccents(s: string) {
   return s
@@ -308,7 +308,7 @@ export default function ConsultChat() {
             {/* Form để lại số điện thoại */}
             {showLead && leadStatus !== "done" && (
               <form onSubmit={submitLead} className="space-y-2 rounded-xl border border-brand/40 bg-white p-3">
-                <p className="text-[13px] font-bold text-brand">Để lại SĐT – P-Home gọi lại tư vấn & báo giá</p>
+                <p className="text-[13px] font-bold text-brand">Để lại SĐT – P-Home liên hệ lại tư vấn</p>
                 <input name="name" placeholder="Tên anh/chị" autoComplete="name" maxLength={100} className={fieldCls} />
                 <input
                   name="phone"
@@ -322,6 +322,7 @@ export default function ConsultChat() {
                   className={fieldCls}
                 />
                 <input name="need" placeholder="Nhu cầu (vd: tủ bếp chữ L 3m)" maxLength={500} className={fieldCls} />
+                <p className="text-[11px] leading-snug text-gray-500">Bấm “Gửi thông tin” là anh/chị đồng ý để P-Home liên hệ lại qua số này để tư vấn. Thông tin chỉ dùng cho việc tư vấn.</p>
                 {leadStatus === "error" && <p className="text-[12px] text-hot">Số điện thoại chưa đúng (10 số, vd 0934 787 123).</p>}
                 <div className="flex gap-2">
                   <button
