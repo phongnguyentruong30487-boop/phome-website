@@ -5,6 +5,8 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ZaloIcon } from "@/components/ui/BrandIcons";
 import { SITE } from "@/lib/site";
+import ProductCard, { toCard } from "@/components/product/ProductCard";
+import { productsIn } from "@/lib/data";
 
 // Danh mục "Combo phòng ngủ": chưa có sản phẩm/giá cố định nên chỉ giới thiệu ảnh công trình thật + liên hệ báo giá.
 // Chỉ ghi thông tin đã xác nhận (bảo hành 12 tháng, miễn phí thiết kế khi chốt hợp đồng). Không ghi giá.
@@ -25,6 +27,7 @@ const POINTS = [
 ];
 
 export default function ComboPhongNgu() {
+  const items = productsIn("combo-phong-ngu").map(toCard);
   return (
     <>
       <Breadcrumb items={[{ href: "/san-pham", label: "Sản phẩm" }, { label: "Combo phòng ngủ" }]} />
@@ -43,6 +46,17 @@ export default function ComboPhongNgu() {
           </a>
         </div>
       </section>
+
+      {items.length > 0 && (
+        <section className="container-site pt-10">
+          <SectionHeading title="Mẫu combo phòng ngủ" />
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
+            {items.map((p) => (
+              <ProductCard key={p.slug} p={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="container-site pt-10">
         <SectionHeading title="Ảnh công trình thực tế" />
