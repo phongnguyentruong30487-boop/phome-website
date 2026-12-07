@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ZaloIcon } from "@/components/ui/BrandIcons";
 import { getPost, posts } from "@/lib/data";
+import QuickQuote from "@/components/quote/QuickQuote";
 import { SITE } from "@/lib/site";
 
 // Trang dịch vụ theo khu vực (local SEO) cho từ khóa "làm tủ bếp quận 12".
@@ -196,6 +197,11 @@ export default function LamTuBepQuan12Page() {
           <Image src={GALLERY[0].src} alt={GALLERY[0].alt} fill priority sizes="(max-width: 768px) 100vw, 380px" className="object-cover" />
           <span className="absolute bottom-0 left-0 bg-black/55 px-3 py-1 text-[12px] text-white">Công trình thực tế của P-Home</span>
         </div>
+      </section>
+
+      {/* Báo giá nhanh */}
+      <section className="container-site pt-12">
+        <QuickQuote defaultTab="tu-bep" />
       </section>
 
       {/* Khu vực phục vụ */}

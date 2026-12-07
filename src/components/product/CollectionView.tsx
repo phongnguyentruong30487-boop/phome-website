@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductListing from "./ProductListing";
+import QuickQuote from "@/components/quote/QuickQuote";
 import CategorySidebar from "./CategorySidebar";
 import { toCard } from "./ProductCard";
 import { CATEGORY_PRICE_NOTE, categoryBanner, PRICE_DISCLAIMER, type Product } from "@/lib/data";
@@ -38,6 +39,11 @@ export default function CollectionView({
           <div className="mt-4 border-l-4 border-brand bg-soft px-4 py-3 text-[14px] leading-relaxed text-ink">
             <b>Giá tham khảo:</b> {CATEGORY_PRICE_NOTE[slug]}
             {slug !== "noi-that-can-ho" && <span className="block text-[13px] text-gray-600">{PRICE_DISCLAIMER}</span>}
+          </div>
+        )}
+        {(slug === "tu-bep" || slug === "tu-ao") && (
+          <div className="mt-4">
+            <QuickQuote only={slug} />
           </div>
         )}
         <div className="mt-6">
