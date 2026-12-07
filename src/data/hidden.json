@@ -1,9 +1,10 @@
 {
-  "_ghi_chu": "Các mục P-Home không còn bán (phong xác nhận 07/12/2026: kệ sắt trang trí, phòng xông hơi, đá muối, kệ lò vi sóng, kệ máy giặt). Chỉ ẨN khỏi web, dữ liệu vẫn giữ trong products.json/posts.json. Muốn bật lại: xoá dòng tương ứng ở đây rồi build lại. Link cũ được chuyển hướng (file _redirects tạo tự động lúc build).",
+  "_ghi_chu": "Các mục P-Home không còn bán (phong xác nhận 07/12/2026: kệ sắt trang trí, phòng xông hơi, đá muối, kệ lò vi sóng, kệ máy giặt, quầy lễ tân). Chỉ ẨN khỏi web, dữ liệu vẫn giữ trong products.json/posts.json. Muốn bật lại: xoá dòng tương ứng ở đây rồi build lại. Link cũ được chuyển hướng (file _redirects tạo tự động lúc build).",
   "categories": [
     "ke-sat-trang-tri",
     "phong-xong-hoi",
-    "ke-lo-vi-song-ke-may-giat"
+    "ke-lo-vi-song-ke-may-giat",
+    "quay-le-tan"
   ],
   "productSlugContains": [
     "da-muoi"
