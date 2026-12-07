@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { RefreshCw, ShieldCheck, Truck } from "lucide-react";
+import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductGallery from "@/components/product/ProductGallery";
 import OrderButton from "@/components/product/OrderButton";
@@ -87,7 +87,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <div>
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-[24px] font-medium text-hot">{formatPrice(p.price)}</span>
+              <span className="text-[24px] font-medium text-hot">{p.price > 0 ? formatPrice(p.price) : p.priceLabel ?? formatPrice(0)}</span>
               {off > 0 && (
                 <>
                   <span className="text-[15px] text-gray-400 line-through">{formatPrice(p.oldPrice)}</span>
@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             <ul className="mt-5 grid gap-2 text-[13px] sm:grid-cols-3">
               {PROMISES.slice(0, 3).map((pr) => {
-                const Icon = pr.key === "ship" ? Truck : pr.key === "warranty" ? ShieldCheck : RefreshCw;
+                const Icon = pr.key === "ship" ? Truck : pr.key === "warranty" ? ShieldCheck : Wrench;
                 return (
                   <li key={pr.key}>
                     <Link href={pr.href} className="flex h-full items-center gap-2 bg-soft p-2.5 transition-colors hover:text-brand">

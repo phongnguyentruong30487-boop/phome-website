@@ -8,6 +8,7 @@ export type CardProduct = {
   price: number;
   oldPrice: number;
   image: string;
+  priceLabel?: string;
 };
 
 export const toCard = (p: {
@@ -16,7 +17,8 @@ export const toCard = (p: {
   price: number;
   oldPrice: number;
   images: string[];
-}): CardProduct => ({ slug: p.slug, name: p.name, price: p.price, oldPrice: p.oldPrice, image: p.images[0] });
+  priceLabel?: string;
+}): CardProduct => ({ slug: p.slug, name: p.name, price: p.price, oldPrice: p.oldPrice, image: p.images[0], priceLabel: p.priceLabel });
 
 export default function ProductCard({ p, priority }: { p: CardProduct; priority?: boolean }) {
   const off = p.oldPrice > p.price && p.price > 0 ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
@@ -45,7 +47,7 @@ export default function ProductCard({ p, priority }: { p: CardProduct; priority?
           </Link>
         </h3>
         <div className="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-2">
-          <span className="text-[15px] font-bold text-brand">{formatPrice(p.price)}</span>
+          <span className="text-[15px] font-bold text-brand">{p.price > 0 ? formatPrice(p.price) : p.priceLabel ?? formatPrice(0)}</span>
           {off > 0 && <span className="text-[13px] text-[#b2b2b2] line-through">{formatPrice(p.oldPrice)}</span>}
         </div>
       </div>

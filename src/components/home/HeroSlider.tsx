@@ -7,8 +7,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const SLIDES = [
   { src: "/images/slider/1.jpg", href: "/gioi-thieu", alt: "Trang trí nội thất P-Home – Uy tín, tận tâm" },
-  { src: "/images/slider/2.jpg", href: "/danh-muc/ke-sat-trang-tri", alt: "Kệ sắt trang trí – Mua ngay" },
-  { src: "/images/slider/3.jpg", href: "/danh-muc/ke-sat-trang-tri", alt: "Kệ trang trí giảm giá cực mạnh" },
   { src: "/images/slider/4.jpg", href: "/lien-he", alt: "Nội thất P-Home – Liên hệ 0934 787 123" },
   { src: "/images/slider/5.jpg", href: "/gioi-thieu", alt: "Thi công hoàn thiện nội thất P-Home" },
 ];

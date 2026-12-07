@@ -36,7 +36,7 @@ const FAQS: Faq[] = [
   {
     keywords: ["doi tra", "tra hang", "doi hang", "hoan tien"],
     reply:
-      "Anh/chị xem chính sách đổi trả tại https://noithatphome.net/chinh-sach/chinh-sach-doi-tra/ . Chính sách này áp dụng cho hàng món có sẵn. Riêng tủ bếp, tủ áo đặt may đo không theo chính sách này; P-Home sẽ báo cụ thể khi tư vấn ạ.",
+      "Sản phẩm P-Home được sản xuất theo đơn đặt hàng nên không áp dụng đổi trả. Sản phẩm được bảo hành 12 tháng và bảo trì theo chính sách. Chi tiết tại trang Chính sách bảo hành & bảo trì.",
   },
   {
     keywords: ["thanh toan", "tra gop", "chuyen khoan", "coc", "tien mat"],

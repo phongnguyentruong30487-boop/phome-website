@@ -2,7 +2,7 @@ export const SITE = {
   name: "P-Home",
   company: "CÔNG TY TNHH TRANG TRÍ NỘI THẤT P-HOME",
   slogan:
-    "Nội thất P-Home cung cấp kệ lò vi sóng - kệ máy giặt - tủ bếp - giường em bé - kệ trang trí giá cạnh tranh",
+    "Nội thất P-Home: tủ bếp - tủ áo - combo phòng ngủ - giường - kệ tivi, làm tại xưởng Quận 12",
   phone: "0934787123",
   phoneDisplay: "0934 787 123",
   email: "kientruc.p.home@gmail.com",
@@ -24,7 +24,7 @@ export const MAIN_NAV = [
 export const PROMISES = [
   { key: "ship", title: "Miễn phí giao & lắp đặt", desc: "TP. HCM, Thủ Đức, Dĩ An, Thuận An", href: "/chinh-sach/chinh-sach-giao-hang-lap-dat" },
   { key: "warranty", title: "Bảo hành 12 tháng", desc: "Tính từ ngày giao hàng", href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri" },
-  { key: "return", title: "Đổi hàng trong 3 ngày", desc: "Khi có lỗi từ P-Home", href: "/chinh-sach/chinh-sach-doi-tra" },
+  { key: "maintain", title: "Bảo trì lâu dài", desc: "Theo chính sách bảo trì", href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri" },
   { key: "factory", title: "Sản xuất & thi công", desc: "Trọn gói từ xưởng P-Home", href: "/gioi-thieu" },
 ] as const;
 
@@ -37,6 +37,7 @@ export const BUY_STEPS = [
 ];
 
 export const FOOTER_GUIDE = [
+  { href: "/lam-tu-bep-quan-12", label: "Làm tủ bếp Quận 12" },
   { href: "/chinh-sach/huong-dan", label: "Hướng dẫn mua hàng" },
   { href: "/chinh-sach/quy-dinh-thanh-toan", label: "Hướng dẫn thanh toán" },
   { href: "/chinh-sach/dieu-khoan", label: "Điều khoản dịch vụ" },
@@ -46,5 +47,4 @@ export const FOOTER_POLICY = [
   { href: "/chinh-sach/chinh-sach-ban-hang", label: "Chính sách Bán Hàng" },
   { href: "/chinh-sach/chinh-sach-giao-hang-lap-dat", label: "Chính Sách Giao Hàng & Lắp Đặt" },
   { href: "/chinh-sach/chinh-sach-bao-hanh-bao-tri", label: "Chính Sách Bảo Hành & Bảo Trì" },
-  { href: "/chinh-sach/chinh-sach-doi-tra", label: "Chính sách đổi trả" },
 ];

@@ -3,7 +3,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductListing from "./ProductListing";
 import CategorySidebar from "./CategorySidebar";
 import { toCard } from "./ProductCard";
-import { categoryBanner, type Product } from "@/lib/data";
+import { CATEGORY_PRICE_NOTE, categoryBanner, PRICE_DISCLAIMER, type Product } from "@/lib/data";
 
 /** Trang danh sách sản phẩm (tất cả hoặc theo danh mục) */
 export default function CollectionView({
@@ -34,6 +34,12 @@ export default function CollectionView({
             />
           );
         })()}
+        {slug && CATEGORY_PRICE_NOTE[slug] && (
+          <div className="mt-4 border-l-4 border-brand bg-soft px-4 py-3 text-[14px] leading-relaxed text-ink">
+            <b>Giá tham khảo:</b> {CATEGORY_PRICE_NOTE[slug]}
+            {slug !== "noi-that-can-ho" && <span className="block text-[13px] text-gray-600">{PRICE_DISCLAIMER}</span>}
+          </div>
+        )}
         <div className="mt-6">
           <ProductListing products={items.map(toCard)} sidebar={<CategorySidebar active={slug} />} />
         </div>

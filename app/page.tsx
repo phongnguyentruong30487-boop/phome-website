@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, RefreshCw, ShieldCheck, Truck } from "lucide-react";
+import { BadgeCheck, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { PROMISES } from "@/lib/site";
 import HeroSlider from "@/components/home/HeroSlider";
 import ProductCard, { toCard } from "@/components/product/ProductCard";
@@ -22,15 +22,39 @@ export const metadata: Metadata = {
   },
 };
 
+// Khối nổi bật đầu trang: nội thất căn hộ chung cư, ảnh công trình thật của P-Home
+const FEATURED = [
+  {
+    href: "/lam-tu-bep-quan-12",
+    src: "/images/lam-tu-bep-quan-12/tu-bep-chu-l-trang-go-p-home-1.jpg",
+    alt: "Tủ bếp chữ L trên trắng dưới vân gỗ do P-Home thi công",
+    title: "Tủ bếp căn hộ chung cư",
+    desc: "MDF chống ẩm, gỗ nhựa cho khu chậu rửa. Giá tham khảo 15-25 triệu/bộ.",
+  },
+  {
+    href: "/danh-muc/tu-ao",
+    src: "/images/combo-phong-ngu/tu-ao-van-go-phong-ngu-p-home-1.jpg",
+    alt: "Tủ áo vân gỗ kịch tường trong phòng ngủ, công trình P-Home",
+    title: "Tủ áo theo kích thước",
+    desc: "Làm theo kích thước phòng, chọn màu và vân gỗ đồng bộ.",
+  },
+  {
+    href: "/danh-muc/combo-phong-ngu",
+    src: "/images/combo-phong-ngu/combo-phong-ngu-tu-ao-ban-lam-viec-p-home.jpg",
+    alt: "Combo phòng ngủ tủ áo kết hợp bàn làm việc, công trình P-Home",
+    title: "Combo phòng ngủ",
+    desc: "Tủ áo, giường, bàn làm việc, kệ làm trọn bộ cho cả phòng.",
+  },
+];
+
 // Các danh mục hiển thị thành khối riêng ở trang chủ (theo thứ tự)
-const HOME_CATEGORIES = ["ke-lo-vi-song-ke-may-giat", "ke-sat-trang-tri", "tu-ao", "tu-bep", "giuong-ngu", "tu-giay", "ke-tivi"];
+const HOME_CATEGORIES = ["tu-bep", "tu-ao", "giuong-ngu", "tu-giay", "ke-tivi"];
 
 const BANNERS: Record<string, { src: string; href: string; alt: string }> = {
-  "tu-ao": { src: "/images/banner/ke-trang-tri.jpg", href: "/danh-muc/ke-sat-trang-tri", alt: "Kệ trang trí P-Home giá xưởng" },
   "giuong-ngu": { src: "/images/banner/tu-bep.jpg", href: "/danh-muc/tu-bep", alt: "Hệ tủ bếp P-Home" },
 };
 
-const ICONS = { ship: Truck, warranty: ShieldCheck, return: RefreshCw, factory: BadgeCheck };
+const ICONS = { ship: Truck, warranty: ShieldCheck, maintain: Wrench, factory: BadgeCheck };
 
 export default function HomePage() {
   const hotList = hotSale(8);
@@ -67,6 +91,31 @@ export default function HomePage() {
             );
           })}
         </ul>
+      </div>
+
+      {/* Nổi bật: tủ bếp, tủ áo căn hộ chung cư */}
+      <div className="pb-4 pt-12">
+        <section className="container-site">
+          <Reveal>
+            <SectionHeading title="Tủ bếp, tủ áo căn hộ chung cư" pill="Công trình thực tế P-Home" />
+          </Reveal>
+          <RevealGroup className="grid gap-4 md:grid-cols-3">
+            {FEATURED.map((f) => (
+              <RevealItem key={f.href}>
+                <Link href={f.href} className="group block h-full bg-soft">
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <Image src={f.src} alt={f.alt} fill sizes="(max-width: 768px) 100vw, 345px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-[17px] font-bold text-ink transition-colors group-hover:text-brand">{f.title}</h3>
+                    <p className="mt-1 text-[14px] leading-relaxed text-gray-600">{f.desc}</p>
+                    <span className="mt-2 inline-block text-[14px] font-bold text-brand">Xem chi tiết →</span>
+                  </div>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </section>
       </div>
 
       {/* Sản phẩm hot sale */}
