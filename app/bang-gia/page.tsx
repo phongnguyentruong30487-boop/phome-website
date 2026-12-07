@@ -7,6 +7,8 @@ import { formatPrice } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import {
   BED_OPTIONS,
+  CEILING_RATIO,
+  KITCHEN_COMBO,
   KITCHEN_LOWER_OPTIONS,
   KITCHEN_UPPER_OPTIONS,
   NIGHTSTAND_OPTIONS,
@@ -68,7 +70,18 @@ export default function BangGiaPage() {
           <Link href="/lam-tu-bep-quan-12/#bao-gia-nhanh" className="font-bold text-brand hover:underline">công cụ báo giá nhanh</Link>.
         </p>
 
-        <Table title="Tủ bếp trên" unit="đ/mét dài" rows={KITCHEN_UPPER_OPTIONS.map((o) => ({ label: o.label, price: o.perM }))} />
+        <Table
+          title="Combo tủ bếp giá rẻ"
+          unit="đ/mét dài"
+          rows={[{ label: KITCHEN_COMBO.label, price: KITCHEN_COMBO.perM }]}
+          note="Một đơn giá cho cả bộ tủ trên + tủ dưới, tính theo chiều dài bếp."
+        />
+        <Table
+          title="Tủ bếp trên"
+          unit="đ/mét dài"
+          rows={KITCHEN_UPPER_OPTIONS.map((o) => ({ label: o.label, price: o.perM }))}
+          note={`Phần đụng trần (phía trên tủ trên, sát trần): bằng 1/2 đơn giá tủ trên cùng vật liệu, ví dụ Melamine ${formatPrice(KITCHEN_UPPER_OPTIONS[0].perM * CEILING_RATIO)}/mét dài.`}
+        />
         <Table
           title="Tủ bếp dưới"
           unit="đ/mét dài"

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Phone } from "lucide-react";
 import { formatPrice } from "@/lib/format";
-import { KITCHEN_LOWER_OPTIONS, KITCHEN_UPPER_OPTIONS, PRICE_LIST_DATE, WARDROBE_OPTIONS } from "@/lib/price-list";
+import { CEILING_RATIO, KITCHEN_COMBO, KITCHEN_LOWER_OPTIONS, KITCHEN_UPPER_OPTIONS, PRICE_LIST_DATE, WARDROBE_OPTIONS } from "@/lib/price-list";
 import { ZaloIcon } from "@/components/ui/BrandIcons";
 
 const ZALO = "https://zalo.me/0934787123";
@@ -62,20 +62,32 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
   const [lower, setLower] = useState("");
   const [upperMat, setUpperMat] = useState<string>(KITCHEN_UPPER_OPTIONS[0].id);
   const [lowerMat, setLowerMat] = useState<string>(KITCHEN_LOWER_OPTIONS[0].id);
+  const [kitchenMode, setKitchenMode] = useState<"tu-chon" | "combo">("tu-chon");
+  const [ceiling, setCeiling] = useState(false);
+  const [ceilingLen, setCeilingLen] = useState("");
+  const [comboLen, setComboLen] = useState("");
   const [width, setWidth] = useState("");
   const [height, setHeight] = useState("");
   const [wardrobe, setWardrobe] = useState<string>(WARDROBE_OPTIONS[0].id);
 
   let total = 0;
   let detail = "";
-  if (tab === "tu-bep") {
+  if (tab === "tu-bep" && kitchenMode === "combo") {
+    const c = num(comboLen);
+    total = round(c * KITCHEN_COMBO.perM);
+    if (c) detail = `Combo trên + dưới ${c} m × ${formatPrice(KITCHEN_COMBO.perM)} = ${formatPrice(total)}`;
+  } else if (tab === "tu-bep") {
     const ou = KITCHEN_UPPER_OPTIONS.find((x) => x.id === upperMat)!;
     const ol = KITCHEN_LOWER_OPTIONS.find((x) => x.id === lowerMat)!;
     const u = num(upper), l = num(lower);
     const tu = round(u * ou.perM), tl = round(l * ol.perM);
-    total = tu + tl;
+    const cPerM = round(ou.perM * CEILING_RATIO);
+    const c = ceiling ? num(ceilingLen) : 0;
+    const tc = round(c * cPerM);
+    total = tu + tl + tc;
     const parts = [];
     if (u) parts.push(`Tủ trên ${u} m × ${formatPrice(ou.perM)} = ${formatPrice(tu)}`);
+    if (c) parts.push(`Đụng trần ${c} m × ${formatPrice(cPerM)} = ${formatPrice(tc)}`);
     if (l) parts.push(`Tủ dưới ${l} m × ${formatPrice(ol.perM)} = ${formatPrice(tl)}`);
     detail = parts.join("\n");
   } else {
@@ -112,12 +124,50 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
       )}
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {tab === "tu-bep" ? (
+        {tab === "tu-bep" && (
+          <div className="grid grid-cols-2 gap-2 md:col-span-2">
+            {(
+              [
+                ["tu-chon", "Tự chọn tủ trên, tủ dưới"],
+                ["combo", "Combo giá rẻ"],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={kitchenMode === m}
+                onClick={() => setKitchenMode(m)}
+                className={`rounded px-2 py-2.5 text-[14px] font-bold ${kitchenMode === m ? "bg-ink text-white" : "border border-line bg-white text-ink"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+        {tab === "tu-bep" && kitchenMode === "combo" ? (
+          <div className="space-y-3 rounded border border-line bg-white/60 p-3 md:col-span-2">
+            <div className="text-[15px] font-bold text-brand">Combo tủ bếp giá rẻ</div>
+            <p className="text-[14px] text-ink">
+              Tủ trên và tủ dưới MDF kháng ẩm phủ Melamine, <b>tủ trên cao mặc định 800mm</b>. Một đơn giá cho cả bộ trên + dưới:{" "}
+              <b className="text-brand">{formatPrice(KITCHEN_COMBO.perM)}/mét dài</b>.
+            </p>
+            <Field label="Chiều dài bếp" unit="mét" value={comboLen} onChange={setComboLen} />
+            <p className="text-[13px] text-gray-500">Bếp chữ L: cộng chiều dài hai cạnh.</p>
+          </div>
+        ) : tab === "tu-bep" ? (
           <>
             <div className="space-y-3 rounded border border-line bg-white/60 p-3">
               <div className="text-[15px] font-bold text-brand">Tủ bếp trên</div>
               <Field label="Chiều dài tủ trên" unit="mét" value={upper} onChange={setUpper} />
               <Options name="vat-lieu-tren" legend="Vật liệu tủ trên" options={KITCHEN_UPPER_OPTIONS} value={upperMat} onChange={setUpperMat} price={(o) => `${formatPrice(o.perM)}/mét dài`} />
+              <label className="flex cursor-pointer items-start gap-2 text-[14px] text-ink">
+                <input type="checkbox" checked={ceiling} onChange={(e) => setCeiling(e.target.checked)} className="mt-1 accent-[#23784f]" />
+                <span>
+                  Thêm phần đụng trần (phía trên tủ trên, sát trần)
+                  <span className="block text-[13px] text-gray-500">Giá bằng 1/2 đơn giá tủ trên đã chọn.</span>
+                </span>
+              </label>
+              {ceiling && <Field label="Chiều dài phần đụng trần" unit="mét" value={ceilingLen} onChange={setCeilingLen} />}
               <p className="text-[13px] text-gray-500">Không làm tủ trên thì để trống chiều dài.</p>
             </div>
             <div className="space-y-3 rounded border border-line bg-white/60 p-3">

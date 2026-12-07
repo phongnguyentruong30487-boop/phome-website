@@ -43,3 +43,12 @@ export const NIGHTSTAND_OPTIONS = [
   { label: "Táp đầu giường Melamine", price: 1_200_000 },
   { label: "Táp đầu giường mặt hộc Acrylic", price: 1_600_000 },
 ] as const;
+
+/** Phần đụng trần (phía trên tủ bếp trên, sát trần): đơn giá = 1/2 đơn giá tủ trên cùng vật liệu (phong, 07/12/2026) */
+export const CEILING_RATIO = 0.5;
+
+/** Combo tủ bếp giá rẻ: trên + dưới MDF kháng ẩm Melamine, tủ trên cao mặc định 800mm, một đơn giá cho cả bộ theo mét dài */
+export const KITCHEN_COMBO = {
+  label: "Combo tủ bếp trên + dưới MDF kháng ẩm phủ Melamine (tủ trên cao mặc định 800mm)",
+  perM: 4_200_000,
+} as const;
