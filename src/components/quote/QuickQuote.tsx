@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Phone } from "lucide-react";
 import { formatPrice } from "@/lib/format";
-import { KITCHEN_OPTIONS, PRICE_LIST_DATE, WARDROBE_OPTIONS } from "@/lib/price-list";
+import { KITCHEN_LOWER_OPTIONS, KITCHEN_UPPER_OPTIONS, PRICE_LIST_DATE, WARDROBE_OPTIONS } from "@/lib/price-list";
 import { ZaloIcon } from "@/components/ui/BrandIcons";
 
 const ZALO = "https://zalo.me/0934787123";
@@ -36,10 +36,10 @@ function Field({ label, unit, value, onChange }: { label: string; unit: string; 
   );
 }
 
-function Options<T extends { id: string; label: string }>({ name, options, value, onChange, price }: { name: string; options: readonly T[]; value: string; onChange: (id: string) => void; price: (o: T) => string }) {
+function Options<T extends { id: string; label: string }>({ name, legend = "Vật liệu", options, value, onChange, price }: { name: string; legend?: string; options: readonly T[]; value: string; onChange: (id: string) => void; price: (o: T) => string }) {
   return (
     <fieldset>
-      <legend className="text-[14px] font-medium text-ink">Vật liệu</legend>
+      <legend className="text-[14px] font-medium text-ink">{legend}</legend>
       <div className="mt-1 space-y-2">
         {options.map((o) => (
           <label key={o.id} className={`flex cursor-pointer items-start gap-2 rounded border px-3 py-2.5 text-[14px] ${value === o.id ? "border-brand bg-white" : "border-line bg-white/60"}`}>
@@ -60,7 +60,8 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
   const [tab, setTab] = useState<"tu-bep" | "tu-ao">(only ?? defaultTab);
   const [upper, setUpper] = useState("");
   const [lower, setLower] = useState("");
-  const [kitchen, setKitchen] = useState<string>(KITCHEN_OPTIONS[0].id);
+  const [upperMat, setUpperMat] = useState<string>(KITCHEN_UPPER_OPTIONS[0].id);
+  const [lowerMat, setLowerMat] = useState<string>(KITCHEN_LOWER_OPTIONS[0].id);
   const [width, setWidth] = useState("");
   const [height, setHeight] = useState("");
   const [wardrobe, setWardrobe] = useState<string>(WARDROBE_OPTIONS[0].id);
@@ -68,10 +69,15 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
   let total = 0;
   let detail = "";
   if (tab === "tu-bep") {
-    const o = KITCHEN_OPTIONS.find((x) => x.id === kitchen)!;
+    const ou = KITCHEN_UPPER_OPTIONS.find((x) => x.id === upperMat)!;
+    const ol = KITCHEN_LOWER_OPTIONS.find((x) => x.id === lowerMat)!;
     const u = num(upper), l = num(lower);
-    total = round(u * o.upper + l * o.lower);
-    if (total) detail = `Tủ trên ${u} m × ${formatPrice(o.upper)} + tủ dưới ${l} m × ${formatPrice(o.lower)}`;
+    const tu = round(u * ou.perM), tl = round(l * ol.perM);
+    total = tu + tl;
+    const parts = [];
+    if (u) parts.push(`Tủ trên ${u} m × ${formatPrice(ou.perM)} = ${formatPrice(tu)}`);
+    if (l) parts.push(`Tủ dưới ${l} m × ${formatPrice(ol.perM)} = ${formatPrice(tl)}`);
+    detail = parts.join("\n");
   } else {
     const o = WARDROBE_OPTIONS.find((x) => x.id === wardrobe)!;
     const w = num(width), h = num(height);
@@ -83,7 +89,10 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
   return (
     <section id="bao-gia-nhanh" className="border border-line bg-soft p-4 md:p-6">
       <h2 className="text-[20px] font-bold text-ink">Báo giá nhanh {only === "tu-ao" ? "tủ áo" : only === "tu-bep" ? "tủ bếp" : "tủ bếp, tủ áo"}</h2>
-      <p className="mt-1 text-[14px] text-gray-600">Nhập kích thước, chọn vật liệu để xem giá tham khảo.</p>
+      <p className="mt-1 text-[14px] text-gray-600">
+        Nhập kích thước, chọn vật liệu để xem giá tham khảo. Xem{" "}
+        <a href="/bang-gia/" className="font-medium text-brand hover:underline">bảng giá đầy đủ</a>.
+      </p>
 
       {!only && (
         <div className="mt-4 grid grid-cols-2 gap-2" role="tablist">
@@ -105,12 +114,18 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {tab === "tu-bep" ? (
           <>
-            <div className="space-y-3">
-              <Field label="Chiều dài tủ bếp trên" unit="mét" value={upper} onChange={setUpper} />
-              <Field label="Chiều dài tủ bếp dưới" unit="mét" value={lower} onChange={setLower} />
-              <p className="text-[13px] text-gray-500">Bếp chữ L: cộng chiều dài hai cạnh. Không làm tủ trên thì để trống.</p>
+            <div className="space-y-3 rounded border border-line bg-white/60 p-3">
+              <div className="text-[15px] font-bold text-brand">Tủ bếp trên</div>
+              <Field label="Chiều dài tủ trên" unit="mét" value={upper} onChange={setUpper} />
+              <Options name="vat-lieu-tren" legend="Vật liệu tủ trên" options={KITCHEN_UPPER_OPTIONS} value={upperMat} onChange={setUpperMat} price={(o) => `${formatPrice(o.perM)}/mét dài`} />
+              <p className="text-[13px] text-gray-500">Không làm tủ trên thì để trống chiều dài.</p>
             </div>
-            <Options name="vat-lieu-bep" options={KITCHEN_OPTIONS} value={kitchen} onChange={setKitchen} price={(o) => `Trên ${formatPrice(o.upper)}/m, dưới ${formatPrice(o.lower)}/m`} />
+            <div className="space-y-3 rounded border border-line bg-white/60 p-3">
+              <div className="text-[15px] font-bold text-brand">Tủ bếp dưới</div>
+              <Field label="Chiều dài tủ dưới" unit="mét" value={lower} onChange={setLower} />
+              <Options name="vat-lieu-duoi" legend="Vật liệu tủ dưới" options={KITCHEN_LOWER_OPTIONS} value={lowerMat} onChange={setLowerMat} price={(o) => `${formatPrice(o.perM)}/mét dài`} />
+              <p className="text-[13px] text-gray-500">Bếp chữ L: cộng chiều dài hai cạnh.</p>
+            </div>
           </>
         ) : (
           <>
@@ -127,7 +142,7 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
       <div className="mt-5 rounded bg-white p-4" aria-live="polite">
         <div className="text-[13px] uppercase tracking-wide text-gray-500">Giá tham khảo</div>
         <div className="text-[26px] font-bold text-brand">{total ? formatPrice(total) : "Nhập kích thước"}</div>
-        {detail && <div className="text-[13px] text-gray-600">{detail}</div>}
+        {detail && <div className="whitespace-pre-line text-[13px] text-gray-600">{detail}</div>}
         <p className="mt-2 text-[13px] leading-relaxed text-gray-600">
           Giá tham khảo theo bảng giá từ {PRICE_LIST_DATE}, chưa gồm VAT{tab === "tu-bep" ? ", chưa gồm đá, kính (đã gồm bản lề, ray)" : ""}. Báo giá chính thức sau khi khảo sát.
         </p>

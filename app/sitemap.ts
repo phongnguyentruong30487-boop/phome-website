@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/lien-he/",
     "/tin-tuc/",
     "/lam-tu-bep-quan-12/",
+    "/bang-gia/",
     ...categories.map((c) => `/danh-muc/${c.slug}/`),
     ...products.map((p) => `/san-pham/${p.slug}/`),
     ...posts.map((p) => `/tin-tuc/${p.slug}/`),

@@ -43,7 +43,7 @@ const MATERIALS = [
   },
   {
     name: "Gỗ nhựa (PVC) phủ Laminate",
-    text: "Chịu nước tốt hơn gỗ công nghiệp thông thường. Hợp cho tủ bếp dưới, nhất là khu chậu rửa.",
+    text: "Chịu nước tốt hơn gỗ công nghiệp thông thường. Hợp cho tủ bếp dưới, nhất là khu chậu rửa. Tủ dưới từ 4.500.000₫/mét dài.",
   },
   {
     name: "Combo: bếp dưới gỗ nhựa, bếp trên MDF",
@@ -185,7 +185,7 @@ export default function LamTuBepQuan12Page() {
             <div className="text-[22px] font-bold text-brand">15 - 25 triệu đồng / bộ</div>
             <div className="text-[13px] text-gray-600">Tùy kích thước, vật liệu và phụ kiện. Báo giá chính xác sau khi đo thực tế.</div>
             <div className="mt-1 text-[13px] text-gray-600">
-              Đơn giá MDF kháng ẩm phủ Melamine từ 2.200.000₫/mét dài, chưa gồm VAT, đá, kính.
+              Đơn giá tham khảo: MDF kháng ẩm phủ Melamine từ 2.200.000₫/mét dài, gỗ nhựa PVC phủ Laminate (tủ dưới) từ 4.500.000₫/mét dài. Chưa gồm VAT, đá, kính.
             </div>
           </div>
           <Cta className="mt-5" />

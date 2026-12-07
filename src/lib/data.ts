@@ -51,7 +51,7 @@ export const mapSrc = siteJson.mapSrc;
 /** Ghi chú giá tham khảo theo danh mục (Bảng giá tham khảo P-Home áp dụng từ 04/12/2026) */
 export const PRICE_DISCLAIMER = "Giá tham khảo áp dụng từ 04/12/2026, chưa gồm VAT. Báo giá chính thức sau khi khảo sát.";
 export const CATEGORY_PRICE_NOTE: Record<string, string> = {
-  "tu-bep": "Tủ bếp MDF kháng ẩm phủ Melamine từ 2.200.000₫/mét dài (tủ trên), 2.300.000₫/mét dài (tủ dưới). Thùng MDF Melamine cánh Acrylic từ 3.500.000₫/mét dài. Đã gồm bản lề, ray; chưa gồm đá, kính.",
+  "tu-bep": "Tủ bếp trên MDF kháng ẩm phủ Melamine từ 2.200.000₫/mét dài, tủ dưới từ 2.300.000₫/mét dài. Tủ dưới gỗ nhựa PVC phủ Laminate từ 4.500.000₫/mét dài. Cánh Acrylic HPL từ 3.350.000₫/mét dài. Đã gồm bản lề, ray; chưa gồm đá, kính.",
   "tu-ao": "Tủ áo MDF kháng ẩm từ 2.000.000₫/m² (phụ kiện thường).",
   "ke-tivi": "Kệ tivi Melamine từ 2.200.000₫/mét dài.",
   "giuong-ngu": "Giường 1,6-1,8m MDF Melamine từ 4.500.000₫/cái (chưa gồm nệm). Táp đầu giường Melamine từ 1.200.000₫/cái.",
