@@ -36,7 +36,7 @@ const FAQS: Faq[] = [
   {
     keywords: ["doi tra", "tra hang", "doi hang", "hoan tien"],
     reply:
-      "Sản phẩm P-Home được sản xuất theo đơn đặt hàng nên không áp dụng đổi trả. Sản phẩm được bảo hành 12 tháng và bảo trì theo chính sách. Chi tiết tại trang Chính sách bảo hành & bảo trì.",
+      "Sản phẩm P-Home được bảo hành 12 tháng kể từ ngày giao hàng và được bảo trì theo chính sách. Chi tiết tại trang Chính sách bảo hành & bảo trì.",
   },
   {
     keywords: ["thanh toan", "tra gop", "chuyen khoan", "coc", "tien mat"],
