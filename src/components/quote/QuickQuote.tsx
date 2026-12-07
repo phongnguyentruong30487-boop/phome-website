@@ -148,7 +148,7 @@ export default function QuickQuote({ defaultTab = "tu-bep", only }: { defaultTab
           <div className="space-y-3 rounded border border-line bg-white/60 p-3 md:col-span-2">
             <div className="text-[15px] font-bold text-brand">Combo tủ bếp giá rẻ</div>
             <p className="text-[14px] text-ink">
-              Tủ trên và tủ dưới MDF kháng ẩm phủ Melamine, <b>tủ trên cao mặc định 800mm</b>. Một đơn giá cho cả bộ trên + dưới:{" "}
+              Tủ trên và tủ dưới thùng cánh MDF kháng ẩm phủ Melamine, <b>tủ trên cao mặc định 800mm</b>. Một đơn giá cho cả bộ trên + dưới:{" "}
               <b className="text-brand">{formatPrice(KITCHEN_COMBO.perM)}/mét dài</b>.
             </p>
             <Field label="Chiều dài bếp" unit="mét" value={comboLen} onChange={setComboLen} />

@@ -5,14 +5,14 @@ export const PRICE_LIST_DATE = "04/12/2026";
 
 /** Tủ bếp trên, đ/mét dài */
 export const KITCHEN_UPPER_OPTIONS = [
-  { id: "tren-melamine", label: "MDF kháng ẩm phủ Melamine", perM: 2_200_000 },
+  { id: "tren-melamine", label: "Thùng cánh MDF kháng ẩm phủ Melamine", perM: 2_200_000 },
   { id: "tren-melamine-acrylic", label: "Thùng MDF kháng ẩm Melamine, cánh Acrylic HPL", perM: 3_350_000 },
   { id: "tren-acrylic", label: "MDF kháng ẩm, cánh Acrylic HPL", perM: 3_500_000 },
 ] as const;
 
 /** Tủ bếp dưới, đ/mét dài */
 export const KITCHEN_LOWER_OPTIONS = [
-  { id: "duoi-melamine", label: "Thùng MDF kháng ẩm phủ Melamine", perM: 2_300_000 },
+  { id: "duoi-melamine", label: "Thùng cánh MDF kháng ẩm phủ Melamine", perM: 2_300_000 },
   { id: "duoi-melamine-sink-nhua", label: "Thùng MDF kháng ẩm Melamine, khoang chậu rửa gỗ nhựa, cánh MDF kháng ẩm phủ Acrylic", perM: 3_500_000 },
   { id: "duoi-nhua-laminate", label: "Thùng và cánh gỗ nhựa PVC phủ Laminate", perM: 4_500_000 },
   { id: "duoi-nhua-acrylic", label: "Thùng gỗ nhựa PVC phủ Laminate, cánh gỗ nhựa PVC phủ Acrylic", perM: 5_700_000 },
@@ -49,6 +49,6 @@ export const CEILING_RATIO = 0.5;
 
 /** Combo tủ bếp giá rẻ: trên + dưới MDF kháng ẩm Melamine, tủ trên cao mặc định 800mm, một đơn giá cho cả bộ theo mét dài */
 export const KITCHEN_COMBO = {
-  label: "Combo tủ bếp trên + dưới MDF kháng ẩm phủ Melamine (tủ trên cao mặc định 800mm)",
+  label: "Combo tủ bếp trên + dưới thùng cánh MDF kháng ẩm phủ Melamine (tủ trên cao mặc định 800mm)",
   perM: 4_200_000,
 } as const;
