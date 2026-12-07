@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 // Các danh mục hiển thị thành khối riêng ở trang chủ (theo thứ tự)
-const HOME_CATEGORIES = ["ke-lo-vi-song-ke-may-giat", "tu-ao", "tu-bep", "giuong-ngu", "tu-giay", "ke-tivi"];
+const HOME_CATEGORIES = ["tu-ao", "tu-bep", "giuong-ngu", "tu-giay", "ke-tivi"];
 
 const BANNERS: Record<string, { src: string; href: string; alt: string }> = {
   "giuong-ngu": { src: "/images/banner/tu-bep.jpg", href: "/danh-muc/tu-bep", alt: "Hệ tủ bếp P-Home" },

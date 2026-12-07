@@ -26,7 +26,7 @@ export default function CategorySidebar({ active }: { active?: string }) {
               }`}
             >
               {c.name}
-              <span className="text-gray-400">({productsIn(c.slug).length})</span>
+              {productsIn(c.slug).length > 0 && <span className="text-gray-400">({productsIn(c.slug).length})</span>}
             </Link>
           </li>
         ))}

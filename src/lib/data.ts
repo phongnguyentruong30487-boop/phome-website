@@ -35,7 +35,12 @@ export const isHiddenProduct = (p: { slug: string; category: string }) =>
   hiddenCategories.has(p.category) || hiddenJson.productSlugContains.some((s) => p.slug.includes(s));
 
 export const products = (productsJson as Product[]).filter((p) => !isHiddenProduct(p));
-export const categories = (categoriesJson as Category[]).filter((c) => !hiddenCategories.has(c.slug));
+/** Danh mục chỉ có trên web (không có sản phẩm trong products.json): trang riêng giới thiệu ảnh công trình thật */
+export const COMBO_PHONG_NGU: Category = { slug: "combo-phong-ngu", name: "Combo phòng ngủ" };
+const visibleCategories = (categoriesJson as Category[]).filter((c) => !hiddenCategories.has(c.slug));
+// Đặt "Combo phòng ngủ" ngay sau "Tủ áo"
+const afterTuAo = visibleCategories.findIndex((c) => c.slug === "tu-ao") + 1;
+export const categories = [...visibleCategories.slice(0, afterTuAo), COMBO_PHONG_NGU, ...visibleCategories.slice(afterTuAo)];
 export const posts = (postsJson as Post[]).filter((p) => !hiddenPosts.has(p.slug));
 export const policies = policiesJson as Policy[];
 export const aboutHtml = siteJson.aboutHtml;
